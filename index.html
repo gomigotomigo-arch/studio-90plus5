@@ -1,0 +1,2977 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90+5 — Студия карточек для Telegram</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700;800&family=Montserrat:wght@600;700;800;900&family=Rubik:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #090c10;
+      color: #f3f4f6;
+    }
+    .font-sport {
+      font-family: 'Unbounded', 'Montserrat', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262c36;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b4454;
+    }
+    .led-pill {
+      box-shadow: 0 0 12px rgba(163, 255, 18, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-lime-400 selection:text-black">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-[#090c10]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 px-4 py-3">
+      <div class="flex items-center gap-2.5">
+        <div class="led-pill flex items-center rounded-lg border border-lime-400/70 bg-zinc-950 px-2.5 py-1 font-sport text-sm font-extrabold tracking-tight">
+          <span class="text-white">90</span><span class="text-lime-400">+5</span>
+        </div>
+        <div>
+          <h1 class="text-sm font-semibold text-white sm:text-base">Студия карточек</h1>
+          <p class="hidden text-xs text-zinc-400 sm:block">1080×1080 PNG + подпись для Telegram</p>
+        </div>
+      </div>
+
+      <!-- Template Tabs -->
+      <nav class="flex items-center gap-1 rounded-xl border border-zinc-800 bg-zinc-900/90 p-1" aria-label="Шаблоны карточек">
+        <button id="tab-match" type="button" class="tab-btn rounded-lg bg-lime-400 px-2.5 py-1.5 text-xs font-bold text-black transition sm:px-3 sm:text-sm">
+          Матч
+        </button>
+        <button id="tab-stats" type="button" class="tab-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition hover:text-white sm:px-3 sm:text-sm">
+          Статистика
+        </button>
+        <button id="tab-day" type="button" class="tab-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition hover:text-white sm:px-3 sm:text-sm">
+          Итоги дня
+        </button>
+        <button id="tab-news" type="button" class="tab-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition hover:text-white sm:px-3 sm:text-sm">
+          Новость
+        </button>
+        <button id="tab-table" type="button" class="tab-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition hover:text-white sm:px-3 sm:text-sm">
+          Кесте
+        </button>
+      </nav>
+
+      <!-- Download CTA -->
+      <button id="btn-download" type="button" class="flex items-center gap-2 rounded-xl bg-lime-400 px-3.5 py-2 text-xs font-bold text-black transition hover:bg-lime-300 active:scale-95 sm:px-4 sm:text-sm">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+        </svg>
+        <span>Скачать PNG</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-5 lg:grid-cols-12">
+    <!-- Left: Live Preview -->
+    <section class="lg:col-span-7">
+      <div class="lg:sticky lg:top-20 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Тема:</span>
+            <button id="theme-lime" type="button" class="theme-btn flex items-center gap-1.5 rounded-lg border border-lime-400 bg-zinc-900 px-2.5 py-1 text-xs font-semibold text-white transition">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#A3FF12]"></span>90+5 Лайм
+            </button>
+            <button id="theme-ucl" type="button" class="theme-btn flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 text-xs font-medium text-zinc-300 transition hover:border-zinc-700">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#7C3AED]"></span>ЛЧ Түні
+            </button>
+            <button id="theme-fire" type="button" class="theme-btn flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 text-xs font-medium text-zinc-300 transition hover:border-zinc-700">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#FF5500]"></span>Дерби
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Стиль:</span>
+            <button id="style-pro" type="button" class="rounded-lg border border-lime-400 bg-zinc-900 px-2.5 py-1 text-xs font-semibold text-white transition">90+5 Pro</button>
+            <button id="style-poster" type="button" class="rounded-lg border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 text-xs font-medium text-zinc-300 transition hover:border-zinc-700">Постер</button>
+            <button id="style-editorial" type="button" class="rounded-lg border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 text-xs font-medium text-zinc-300 transition hover:border-zinc-700">Editorial</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center rounded-2xl border border-zinc-800 bg-[#0d1117] p-3 shadow-2xl sm:p-5">
+          <canvas id="card-canvas" width="1080" height="1080" class="h-auto w-full max-w-[540px] rounded-xl shadow-lg"></canvas>
+        </div>
+
+        <!-- Ready-to-copy Kazakh Telegram Caption -->
+        <div class="rounded-2xl border border-zinc-800 bg-[#0d1117] p-3.5">
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-300">Готовая подпись для Telegram (қазақша)</span>
+            <button id="btn-copy-caption" type="button" class="rounded-lg border border-lime-400/50 bg-lime-400/10 px-2.5 py-1 text-xs font-semibold text-lime-400 transition hover:bg-lime-400 hover:text-black">
+              Копировать текст
+            </button>
+          </div>
+          <textarea id="tg-caption" rows="4" class="w-full rounded-xl border border-zinc-800 bg-zinc-950 p-2.5 text-xs leading-relaxed text-zinc-200 outline-none focus:border-lime-400"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Editor Controls -->
+    <section class="lg:col-span-5">
+      <div class="rounded-2xl border border-zinc-800 bg-[#0d1117] p-4 sm:p-5">
+        <!-- PANEL 1: MATCH RESULT -->
+        <div id="panel-match" class="space-y-4">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-lime-400">Настройки: Матч нәтижесі</h2>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-swap-teams" type="button" class="rounded-lg border border-zinc-700 px-2.5 py-1 text-xs font-medium text-zinc-300 transition hover:border-zinc-500 hover:text-white">
+                ⇄ Поменять местами
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="mb-1 block text-xs text-zinc-400" for="m-tourney">Турнир</label>
+              <input id="m-tourney" type="text" value="ЧЕМПИОНДАР ЛИГАСЫ" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white outline-none focus:border-lime-400" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-zinc-400" for="m-stage">Тур / Кезең</label>
+              <input id="m-stage" type="text" value="6 ТУР • ЖАЛПЫ КЕЗЕҢ" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white outline-none focus:border-lime-400" />
+            </div>
+          </div>
+
+          <!-- Photo Upload + Framing + Zoom + Darken -->
+          <div class="space-y-2.5 rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-medium text-zinc-300">Фоновое фото матча</span>
+              <div class="flex items-center gap-2">
+                <label class="cursor-pointer rounded-lg bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-700">
+                  Загрузить фото
+                  <input id="m-photo-upload" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="m-photo-reset" type="button" class="rounded-lg border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-400 transition hover:text-white">
+                  Сброс
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 pt-1">
+              <div>
+                <label class="mb-1 block text-[11px] text-zinc-400" for="m-photo-y">Сдвиг Y</label>
+                <input id="m-photo-y" type="range" min="0" max="100" value="28" class="h-1.5 w-full accent-lime-400" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] text-zinc-400" for="m-photo-zoom">Зум</label>
+                <input id="m-photo-zoom" type="range" min="100" max="180" value="100" class="h-1.5 w-full accent-lime-400" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] text-zinc-400" for="m-photo-dim">Затемнение</label>
+                <input id="m-photo-dim" type="range" min="0" max="60" value="10" class="h-1.5 w-full accent-lime-400" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Teams -->
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <!-- Home -->
+            <div class="space-y-2 rounded-xl border border-zinc-800 bg-zinc-950/70 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-zinc-300">Хозяева</span>
+                <select id="m-home-preset" class="rounded bg-zinc-900 px-2 py-1 text-[11px] text-zinc-300 outline-none">
+                  <option value="">Клуб...</option>
+                </select>
+              </div>
+              <input id="m-home-name" type="text" value="Боруссия Д" class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-white outline-none focus:border-lime-400" />
+              <div class="flex items-center gap-1.5">
+                <input id="m-home-code" type="text" maxlength="4" value="BVB" class="w-14 rounded-lg border border-zinc-800 bg-zinc-900 px-1.5 py-1 text-center text-xs font-bold uppercase text-white outline-none focus:border-lime-400" />
+                <input id="m-home-color" type="color" value="#FDE100" class="h-7 w-8 cursor-pointer rounded border border-zinc-700 bg-transparent" title="Цвет щита" />
+                <label class="flex-1 cursor-pointer rounded-lg border border-zinc-700 px-2 py-1 text-center text-[11px] text-zinc-300 transition hover:border-zinc-500">
+                  PNG лого
+                  <input id="m-home-logo" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="m-home-logo-clear" type="button" title="Убрать PNG" class="hidden rounded-lg border border-zinc-700 px-2 py-1 text-[11px] text-zinc-400 hover:border-red-500 hover:text-red-400">✕</button>
+              </div>
+            </div>
+
+            <!-- Away -->
+            <div class="space-y-2 rounded-xl border border-zinc-800 bg-zinc-950/70 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-zinc-300">Гости</span>
+                <select id="m-away-preset" class="rounded bg-zinc-900 px-2 py-1 text-[11px] text-zinc-300 outline-none">
+                  <option value="">Клуб...</option>
+                </select>
+              </div>
+              <input id="m-away-name" type="text" value="Интер" class="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-2.5 py-1.5 text-xs font-semibold text-white outline-none focus:border-lime-400" />
+              <div class="flex items-center gap-1.5">
+                <input id="m-away-code" type="text" maxlength="4" value="INT" class="w-14 rounded-lg border border-zinc-800 bg-zinc-900 px-1.5 py-1 text-center text-xs font-bold uppercase text-white outline-none focus:border-lime-400" />
+                <input id="m-away-color" type="color" value="#010E80" class="h-7 w-8 cursor-pointer rounded border border-zinc-700 bg-transparent" title="Цвет щита" />
+                <label class="flex-1 cursor-pointer rounded-lg border border-zinc-700 px-2 py-1 text-center text-[11px] text-zinc-300 transition hover:border-zinc-500">
+                  PNG лого
+                  <input id="m-away-logo" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="m-away-logo-clear" type="button" title="Убрать PNG" class="hidden rounded-lg border border-zinc-700 px-2 py-1 text-[11px] text-zinc-400 hover:border-red-500 hover:text-red-400">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Score & xG -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-zinc-400">Счёт и xG</span>
+              <label class="flex cursor-pointer items-center gap-1.5 text-xs text-zinc-300">
+                <input id="m-show-xg" type="checkbox" checked class="accent-lime-400" />
+                Показывать xG
+              </label>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <div>
+                <label class="mb-1 block text-center text-[11px] text-zinc-400" for="m-home-score">Счёт 1</label>
+                <input id="m-home-score" type="number" min="0" max="20" value="2" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-2 py-2 text-center font-sport text-base font-bold text-white outline-none focus:border-lime-400" />
+              </div>
+              <div>
+                <label class="mb-1 block text-center text-[11px] text-zinc-400" for="m-away-score">Счёт 2</label>
+                <input id="m-away-score" type="number" min="0" max="20" value="1" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-2 py-2 text-center font-sport text-base font-bold text-white outline-none focus:border-lime-400" />
+              </div>
+              <div>
+                <label class="mb-1 block text-center text-[11px] text-zinc-400" for="m-home-xg">xG 1</label>
+                <input id="m-home-xg" type="text" value="1.85" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-2 py-2 text-center text-sm font-bold text-lime-400 outline-none focus:border-lime-400" />
+              </div>
+              <div>
+                <label class="mb-1 block text-center text-[11px] text-zinc-400" for="m-away-xg">xG 2</label>
+                <input id="m-away-xg" type="text" value="2.14" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-2 py-2 text-center text-sm font-bold text-lime-400 outline-none focus:border-lime-400" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Scorers -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="mb-1 block text-xs text-zinc-400" for="m-home-scorers">Голы хозяев (по строкам)</label>
+              <textarea id="m-home-scorers" rows="3" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 p-2.5 text-xs text-white outline-none focus:border-lime-400">Гирасси 63' (П)
+Байер 90+5'</textarea>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-zinc-400" for="m-away-scorers">Голы гостей (по строкам)</label>
+              <textarea id="m-away-scorers" rows="3" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 p-2.5 text-xs text-white outline-none focus:border-lime-400">44' Димарко</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: MATCH STATS -->
+        <div id="panel-stats" class="hidden space-y-4">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-lime-400">Настройки: Матч статистикасы</h2>
+            <span class="text-[11px] text-zinc-400">Клубы и счёт берутся из вкладки «Матч»</span>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-xs text-zinc-400" for="s-title">Заголовок карточки</label>
+            <input id="s-title" type="text" value="МАТЧ СТАТИСТИКАСЫ" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-bold text-white outline-none focus:border-lime-400" />
+          </div>
+
+          <div id="stats-rows-list" class="max-h-[410px] space-y-2 overflow-y-auto pr-1"></div>
+
+          <button id="btn-add-stat" type="button" class="w-full rounded-xl border border-dashed border-zinc-700 py-2 text-xs font-semibold text-lime-400 transition hover:border-lime-400 hover:bg-lime-400/5">
+            + Добавить показатель (макс. 7)
+          </button>
+        </div>
+
+        <!-- PANEL 3: DAY SUMMARY -->
+        <div id="panel-day" class="hidden space-y-4">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-lime-400">Настройки: Күн қорытындысы</h2>
+            <label class="flex cursor-pointer items-center gap-1.5 text-xs text-zinc-300">
+              <input id="d-show-xg" type="checkbox" checked class="accent-lime-400" />
+              Показывать xG
+            </label>
+          </div>
+
+          <!-- Live ESPN Matchday Fetcher -->
+          <div class="rounded-xl border border-lime-400/30 bg-lime-400/5 p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-lime-400">⚡ Автозагрузка матчей (ESPN Live)</span>
+              <span id="d-fetch-status" class="text-[10px] text-zinc-400">без API-ключа</span>
+            </div>
+            <div class="flex gap-2">
+              <select id="d-league-select" class="flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1.5 text-xs text-white outline-none focus:border-lime-400">
+                <option value="uefa.champions">Чемпиондар лигасы (ЛЧ)</option>
+                <option value="eng.1">АПЛ (Англия)</option>
+                <option value="esp.1">Ла Лига (Испания)</option>
+                <option value="ita.1">Серия А (Италия)</option>
+                <option value="ger.1">Бундеслига (Германия)</option>
+                <option value="fra.1">Лига 1 (Франция)</option>
+              </select>
+              <button id="btn-fetch-day" type="button" class="rounded-lg bg-lime-400 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-lime-300 active:scale-95">
+                Загрузить
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="mb-1 block text-xs text-zinc-400" for="d-title">Заголовок</label>
+              <input id="d-title" type="text" value="КҮН ҚОРЫТЫНДЫСЫ" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-bold text-white outline-none focus:border-lime-400" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-zinc-400" for="d-subtitle">Подзаголовок</label>
+              <input id="d-subtitle" type="text" value="ЧЕМПИОНДАР ЛИГАСЫ • 6 ТУР" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white outline-none focus:border-lime-400" />
+            </div>
+          </div>
+
+          <p class="text-[11px] text-zinc-400">Подсказка: введи название известного клуба (например «Барселона», «Қайрат») — цвет и код щита подтянутся сами.</p>
+
+          <div id="day-matches-list" class="max-h-[400px] space-y-2 overflow-y-auto pr-1"></div>
+
+          <button id="btn-add-match" type="button" class="w-full rounded-xl border border-dashed border-zinc-700 py-2 text-xs font-semibold text-lime-400 transition hover:border-lime-400 hover:bg-lime-400/5">
+            + Добавить матч (макс. 9)
+          </button>
+        </div>
+
+        <!-- PANEL 4: NEWS / INSIDER -->
+        <div id="panel-news" class="hidden space-y-4">
+          <div class="border-b border-zinc-800 pb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-lime-400">Настройки: Жаңалық / Инсайд</h2>
+          </div>
+
+          <div class="space-y-2.5 rounded-xl border border-zinc-800/80 bg-zinc-950/70 p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-medium text-zinc-300">Фото новости</span>
+              <div class="flex items-center gap-2">
+                <label class="cursor-pointer rounded-lg bg-zinc-800 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-700">
+                  Загрузить фото
+                  <input id="n-photo-upload" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="n-photo-reset" type="button" class="rounded-lg border border-zinc-700 px-2.5 py-1.5 text-xs text-zinc-400 transition hover:text-white">
+                  Сброс
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 pt-1">
+              <div>
+                <label class="mb-1 block text-[11px] text-zinc-400" for="n-photo-y">Сдвиг Y</label>
+                <input id="n-photo-y" type="range" min="0" max="100" value="25" class="h-1.5 w-full accent-lime-400" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] text-zinc-400" for="n-photo-zoom">Зум</label>
+                <input id="n-photo-zoom" type="range" min="100" max="180" value="100" class="h-1.5 w-full accent-lime-400" />
+              </div>
+              <div>
+                <label class="mb-1 block text-[11px] text-zinc-400" for="n-photo-dim">Затемнение</label>
+                <input id="n-photo-dim" type="range" min="0" max="60" value="10" class="h-1.5 w-full accent-lime-400" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs text-zinc-400" for="n-tag">Рубрика / Бейдж</label>
+            <div class="mb-2 flex flex-wrap gap-1.5">
+              <button type="button" class="news-tag-chip rounded-md border border-zinc-700 bg-zinc-900 px-2 py-1 text-[11px] font-semibold text-zinc-200 hover:border-lime-400" data-tag="⚡ ИНСАЙД">⚡ ИНСАЙД</button>
+              <button type="button" class="news-tag-chip rounded-md border border-zinc-700 bg-zinc-900 px-2 py-1 text-[11px] font-semibold text-zinc-200 hover:border-lime-400" data-tag="🔥 РЕСМИ">🔥 РЕСМИ</button>
+              <button type="button" class="news-tag-chip rounded-md border border-zinc-700 bg-zinc-900 px-2 py-1 text-[11px] font-semibold text-zinc-200 hover:border-lime-400" data-tag="🚨 ТРАНСФЕР">🚨 ТРАНСФЕР</button>
+              <button type="button" class="news-tag-chip rounded-md border border-zinc-700 bg-zinc-900 px-2 py-1 text-[11px] font-semibold text-zinc-200 hover:border-lime-400" data-tag="💬 ДӘЙЕКСӨЗ">💬 ДӘЙЕКСӨЗ</button>
+            </div>
+            <input id="n-tag" type="text" value="⚡ ИНСАЙД" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-bold text-white outline-none focus:border-lime-400" />
+          </div>
+
+          <div>
+            <div class="mb-1 flex items-center justify-between">
+              <label class="text-xs text-zinc-400" for="n-headline">Заголовок (на казахском)</label>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-zinc-500">Шрифт:</span>
+                <input id="n-fontsize" type="range" min="34" max="62" value="46" class="w-20 accent-lime-400" />
+              </div>
+            </div>
+            <textarea id="n-headline" rows="3" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 p-2.5 text-sm font-semibold text-white outline-none focus:border-lime-400">ЯМАЛЬ ЖАРАҚАТЫНАН ТЕЗ АЙЫҒЫП КЕЛЕДІ — ЧЕМПИОНДАР ЛИГАСЫНА ҮЛГЕРУІ МҮМКІН</textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="mb-1 block text-xs text-zinc-400" for="n-source">Источник / подпись</label>
+              <input id="n-source" type="text" value="Дереккөз: Mundo Deportivo" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white outline-none focus:border-lime-400" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-zinc-400" for="n-handle">Ник канала</label>
+              <input id="n-handle" type="text" value="@dop90plus5" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white outline-none focus:border-lime-400" />
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 5: LEAGUE STANDINGS TABLE -->
+        <div id="panel-table" class="hidden space-y-4">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-lime-400">Настройки: Турнир кестесі</h2>
+            <button id="btn-preset-kpl" type="button" class="rounded-lg border border-zinc-700 px-2.5 py-1 text-[11px] font-semibold text-zinc-200 transition hover:border-lime-400 hover:text-lime-400">
+              🇰🇿 Шаблон КПЛ
+            </button>
+          </div>
+
+          <!-- Live ESPN Standings Fetcher -->
+          <div class="rounded-xl border border-lime-400/30 bg-lime-400/5 p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-lime-400">⚡ Автозагрузка таблицы (ESPN Live)</span>
+              <span id="t-fetch-status" class="text-[10px] text-zinc-400">актуальные очки</span>
+            </div>
+            <div class="flex gap-2">
+              <select id="t-league-select" class="flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-2.5 py-1.5 text-xs text-white outline-none focus:border-lime-400">
+                <option value="eng.1">АПЛ (Англия)</option>
+                <option value="esp.1">Ла Лига (Испания)</option>
+                <option value="ita.1">Серия А (Италия)</option>
+                <option value="ger.1">Бундеслига (Германия)</option>
+                <option value="fra.1">Лига 1 (Франция)</option>
+                <option value="uefa.champions">Чемпиондар лигасы (ЛЧ)</option>
+              </select>
+              <select id="t-limit-select" class="w-20 rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-xs text-white outline-none focus:border-lime-400">
+                <option value="8" selected>Топ-8</option>
+                <option value="10">Топ-10</option>
+              </select>
+              <button id="btn-fetch-table" type="button" class="rounded-lg bg-lime-400 px-3 py-1.5 text-xs font-bold text-black transition hover:bg-lime-300 active:scale-95">
+                Загрузить
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="mb-1 block text-xs text-zinc-400" for="t-title">Заголовок</label>
+              <input id="t-title" type="text" value="ТУРНИР КЕСТЕСІ" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-bold text-white outline-none focus:border-lime-400" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-zinc-400" for="t-subtitle">Турнир / Маусым</label>
+              <input id="t-subtitle" type="text" value="АПЛ • 2026/27 МАУСЫМЫ" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-white outline-none focus:border-lime-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="mb-1 block text-[11px] text-zinc-400" for="t-ucl-zone">Зона ЛЧ (лайм, 1..N)</label>
+              <input id="t-ucl-zone" type="number" min="0" max="8" value="4" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-xs text-white outline-none focus:border-lime-400" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] text-zinc-400" for="t-uel-zone">Зона ЛЕ (голуб., до N)</label>
+              <input id="t-uel-zone" type="number" min="0" max="10" value="5" class="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-xs text-white outline-none focus:border-lime-400" />
+            </div>
+          </div>
+
+          <div id="table-rows-list" class="max-h-[360px] space-y-2 overflow-y-auto pr-1"></div>
+
+          <button id="btn-add-table-row" type="button" class="w-full rounded-xl border border-dashed border-zinc-700 py-2 text-xs font-semibold text-lime-400 transition hover:border-lime-400 hover:bg-lime-400/5">
+            + Добавить команду (макс. 10)
+          </button>
+        </div>
+
+        <!-- Bottom Utility Bar -->
+        <div class="mt-5 flex items-center justify-between border-t border-zinc-800 pt-3">
+          <span class="text-[11px] text-zinc-500">Автосохранение включено</span>
+          <button id="btn-reset-all" type="button" class="text-xs font-medium text-zinc-400 transition hover:text-red-400">
+            Сбросить шаблон
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-lime-400/50 bg-zinc-950/95 px-4 py-2.5 text-xs font-semibold text-lime-400 opacity-0 shadow-2xl transition-all duration-200">
+    Готово!
+  </div>
+
+  <script>
+    const DEFAULT_PHOTO_SRC = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDgwIiBoZWlnaHQ9IjEwODAiIHZpZXdCb3g9IjAgMCAxMDgwIDEwODAiPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnMSIgY3g9IjUwJSIgY3k9IjE4JSIgcj0iNzAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFlM2EyZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzBiMTMxOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwNTA3MGEiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImcyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNhM2ZmMTIiIHN0b3Atb3BhY2l0eT0iMC4xNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDAwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwODAiIGhlaWdodD0iMTA4MCIgZmlsbD0idXJsKCNnMSkiLz4KICA8cmVjdCB3aWR0aD0iMTA4MCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSJ1cmwoI2cyKSIvPgogIDxjaXJjbGUgY3g9IjU0MCIgY3k9IjU0MCIgcj0iMTkwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjA2IiBzdHJva2Utd2lkdGg9IjQiLz4KICA8bGluZSB4MT0iMCIgeTE9IjU0MCIgeDI9IjEwODAiIHkyPSI1NDAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMDYiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxjaXJjbGUgY3g9IjU0MCIgY3k9IjU0MCIgcj0iMTAiIGZpbGw9IiNhM2ZmMTIiIGZpbGwtb3BhY2l0eT0iMC4yNSIvPgo8L3N2Zz4=';
+    const STORAGE_KEY = 'cards_90plus5_v2';
+
+    const THEMES = {
+      lime: {
+        accent: '#A3FF12',
+        accentDark: '#162606',
+        accentText: '#090C10',
+        bgTop: '#141B10',
+        bgMid: '#0B0F0D',
+        bgBottom: '#07090B',
+        glow: 'rgba(163, 255, 18, 0.24)',
+        rowBg: 'rgba(15, 22, 18, 0.78)',
+        rowBorder: 'rgba(163, 255, 18, 0.22)'
+      },
+      ucl: {
+        accent: '#9D4EDD',
+        accentDark: '#240046',
+        accentText: '#FFFFFF',
+        bgTop: '#241468',
+        bgMid: '#0F1545',
+        bgBottom: '#070A22',
+        glow: 'rgba(157, 78, 221, 0.34)',
+        rowBg: 'rgba(10, 14, 52, 0.76)',
+        rowBorder: 'rgba(157, 78, 221, 0.32)'
+      },
+      fire: {
+        accent: '#FF5500',
+        accentDark: '#2E1103',
+        accentText: '#FFFFFF',
+        bgTop: '#2A120A',
+        bgMid: '#130B09',
+        bgBottom: '#090707',
+        glow: 'rgba(255, 85, 0, 0.28)',
+        rowBg: 'rgba(24, 14, 12, 0.80)',
+        rowBorder: 'rgba(255, 85, 0, 0.28)'
+      }
+    };
+
+    const CLUB_PRESETS = [
+      { name: 'Барселона', code: 'BAR', color: '#A50044' },
+      { name: 'Реал Мадрид', code: 'RMA', color: '#F5C400' },
+      { name: 'Атлетико', code: 'ATM', color: '#CB3524' },
+      { name: 'Арсенал', code: 'ARS', color: '#EF0107' },
+      { name: 'Ливерпуль', code: 'LIV', color: '#C8102E' },
+      { name: 'Ман Сити', code: 'MCI', color: '#6CABDD' },
+      { name: 'Челси', code: 'CHE', color: '#034694' },
+      { name: 'Ман Юнайтед', code: 'MUN', color: '#DA291C' },
+      { name: 'Тоттенхэм', code: 'TOT', color: '#132257' },
+      { name: 'Бавария', code: 'BAY', color: '#DC052D' },
+      { name: 'Боруссия Д', code: 'BVB', color: '#FDE100' },
+      { name: 'Байер', code: 'B04', color: '#E32221' },
+      { name: 'Интер', code: 'INT', color: '#010E80' },
+      { name: 'Милан', code: 'ACM', color: '#FB090B' },
+      { name: 'Ювентус', code: 'JUV', color: '#222222' },
+      { name: 'Наполи', code: 'NAP', color: '#12A0D7' },
+      { name: 'ПСЖ', code: 'PSG', color: '#004170' },
+      { name: 'Порту', code: 'POR', color: '#00428C' },
+      { name: 'Бенфика', code: 'SLB', color: '#E21A22' },
+      { name: 'ПСВ', code: 'PSV', color: '#ED1C24' },
+      { name: 'Қайрат', code: 'KAI', color: '#F7C600' },
+      { name: 'Астана', code: 'AST', color: '#00A3E0' },
+      { name: 'Ордабасы', code: 'ORD', color: '#1D4ED8' },
+      { name: 'Ақтөбе', code: 'AKT', color: '#DC2626' },
+      { name: 'Қазақстан', code: 'KAZ', color: '#00AFCA' }
+    ];
+
+    const DEFAULT_DAY_MATCHES = [
+      { home: 'Барселона', hCode: 'BAR', hColor: '#A50044', away: 'Бавария', aCode: 'BAY', aColor: '#DC052D', score: '3:1', hxg: '2.45', axg: '1.12' },
+      { home: 'Арсенал', hCode: 'ARS', hColor: '#EF0107', away: 'Реал Мадрид', aCode: 'RMA', aColor: '#F5C400', score: '2:4', hxg: '0.96', axg: '1.73' },
+      { home: 'Боруссия Д', hCode: 'BVB', hColor: '#FDE100', away: 'Интер', aCode: 'INT', aColor: '#010E80', score: '2:1', hxg: '1.85', axg: '2.14' },
+      { home: 'Ливерпуль', hCode: 'LIV', hColor: '#C8102E', away: 'Порту', aCode: 'POR', aColor: '#00428C', score: '1:2', hxg: '2.14', axg: '1.34' },
+      { home: 'ПСВ', hCode: 'PSV', hColor: '#ED1C24', away: 'Атлетико', aCode: 'ATM', aColor: '#CB3524', score: '1:1', hxg: '0.82', axg: '1.86' },
+      { home: 'ПСЖ', hCode: 'PSG', hColor: '#004170', away: 'Ман Сити', aCode: 'MCI', aColor: '#6CABDD', score: '2:2', hxg: '1.61', axg: '1.78' }
+    ];
+
+    const DEFAULT_STATS_ROWS = [
+      { label: 'ДОПҚА ИЕЛІК ЕТУ (%)', home: '54%', away: '46%' },
+      { label: 'СОҚҚЫЛАР', home: '16', away: '14' },
+      { label: 'ДӘЛ СОҚҚЫЛАР', home: '7', away: '5' },
+      { label: 'КҮТІЛГЕН ГОЛДАР (xG)', home: '1.85', away: '2.14' },
+      { label: 'БҰРЫШТАМАЛАР', home: '6', away: '8' },
+      { label: 'ЕРЕЖЕ БҰЗУ', home: '11', away: '9' }
+    ];
+
+    const DEFAULT_TABLE_ROWS = [
+      { pos: '1', name: 'Арсенал', code: 'ARS', color: '#EF0107', played: '15', gd: '+22', pts: '36' },
+      { pos: '2', name: 'Ливерпуль', code: 'LIV', color: '#C8102E', played: '15', gd: '+19', pts: '34' },
+      { pos: '3', name: 'Ман Сити', code: 'MCI', color: '#6CABDD', played: '15', gd: '+16', pts: '31' },
+      { pos: '4', name: 'Челси', code: 'CHE', color: '#034694', played: '15', gd: '+12', pts: '29' },
+      { pos: '5', name: 'Астон Вилла', code: 'AVL', color: '#670E36', played: '15', gd: '+8', pts: '27' },
+      { pos: '6', name: 'Ньюкасл', code: 'NEW', color: '#241F20', played: '15', gd: '+7', pts: '25' },
+      { pos: '7', name: 'Тоттенхэм', code: 'TOT', color: '#132257', played: '15', gd: '+6', pts: '24' },
+      { pos: '8', name: 'Ман Юнайтед', code: 'MUN', color: '#DA291C', played: '15', gd: '+2', pts: '22' }
+    ];
+
+    const KPL_TABLE_ROWS = [
+      { pos: '1', name: 'Қайрат', code: 'KAI', color: '#F7C600', played: '24', gd: '+24', pts: '49' },
+      { pos: '2', name: 'Астана', code: 'AST', color: '#00A3E0', played: '24', gd: '+20', pts: '46' },
+      { pos: '3', name: 'Ақтөбе', code: 'AKT', color: '#DC2626', played: '24', gd: '+15', pts: '43' },
+      { pos: '4', name: 'Ордабасы', code: 'ORD', color: '#1D4ED8', played: '24', gd: '+12', pts: '42' },
+      { pos: '5', name: 'Тобыл', code: 'TOB', color: '#16A34A', played: '24', gd: '+9', pts: '39' },
+      { pos: '6', name: 'Елімай', code: 'ELI', color: '#0EA5E9', played: '24', gd: '+6', pts: '37' },
+      { pos: '7', name: 'Атырау', code: 'ATY', color: '#15803D', played: '24', gd: '+2', pts: '34' },
+      { pos: '8', name: 'Қайсар', code: 'KSR', color: '#B91C1C', played: '24', gd: '-3', pts: '31' }
+    ];
+
+    const ESPN_LEAGUE_META = {
+      'eng.1': { kz: 'АПЛ', ucl: 4, uel: 5 },
+      'esp.1': { kz: 'ЛА ЛИГА', ucl: 4, uel: 5 },
+      'ita.1': { kz: 'СЕРИЯ А', ucl: 4, uel: 5 },
+      'ger.1': { kz: 'БУНДЕСЛИГА', ucl: 4, uel: 5 },
+      'fra.1': { kz: 'ЛИГА 1', ucl: 3, uel: 4 },
+      'uefa.champions': { kz: 'ЧЕМПИОНДАР ЛИГАСЫ', ucl: 8, uel: 8 }
+    };
+
+    const ESPN_CLUB_MAP = {
+      'arsenal': { name: 'Арсенал', code: 'ARS', color: '#EF0107' },
+      'liverpool': { name: 'Ливерпуль', code: 'LIV', color: '#C8102E' },
+      'manchester city': { name: 'Ман Сити', code: 'MCI', color: '#6CABDD' },
+      'manchester united': { name: 'Ман Юнайтед', code: 'MUN', color: '#DA291C' },
+      'chelsea': { name: 'Челси', code: 'CHE', color: '#034694' },
+      'tottenham hotspur': { name: 'Тоттенхэм', code: 'TOT', color: '#132257' },
+      'aston villa': { name: 'Астон Вилла', code: 'AVL', color: '#670E36' },
+      'newcastle united': { name: 'Ньюкасл', code: 'NEW', color: '#241F20' },
+      'brighton & hove albion': { name: 'Брайтон', code: 'BHA', color: '#0057B8' },
+      'nottingham forest': { name: 'Ноттингем', code: 'NFO', color: '#DD0000' },
+      'fulham': { name: 'Фулхэм', code: 'FUL', color: '#111827' },
+      'brentford': { name: 'Брентфорд', code: 'BRE', color: '#E30613' },
+      'afc bournemouth': { name: 'Борнмут', code: 'BOU', color: '#DA291C' },
+      'west ham united': { name: 'Вест Хэм', code: 'WHU', color: '#7A263A' },
+      'crystal palace': { name: 'Кристал Пэлас', code: 'CRY', color: '#1B458F' },
+      'everton': { name: 'Эвертон', code: 'EVE', color: '#003399' },
+      'real madrid': { name: 'Реал Мадрид', code: 'RMA', color: '#F5C400' },
+      'barcelona': { name: 'Барселона', code: 'BAR', color: '#A50044' },
+      'atlético madrid': { name: 'Атлетико', code: 'ATM', color: '#CB3524' },
+      'atletico madrid': { name: 'Атлетико', code: 'ATM', color: '#CB3524' },
+      'athletic club': { name: 'Атлетик', code: 'ATH', color: '#EE2523' },
+      'villarreal': { name: 'Вильярреал', code: 'VIL', color: '#FFE667' },
+      'real betis': { name: 'Бетис', code: 'BET', color: '#00954C' },
+      'real sociedad': { name: 'Реал Сосьедад', code: 'RSO', color: '#0067B1' },
+      'sevilla': { name: 'Севилья', code: 'SEV', color: '#D4002A' },
+      'girona': { name: 'Жирона', code: 'GIR', color: '#CD2534' },
+      'valencia': { name: 'Валенсия', code: 'VAL', color: '#EE3524' },
+      'internazionale': { name: 'Интер', code: 'INT', color: '#010E80' },
+      'inter milan': { name: 'Интер', code: 'INT', color: '#010E80' },
+      'ac milan': { name: 'Милан', code: 'ACM', color: '#FB090B' },
+      'juventus': { name: 'Ювентус', code: 'JUV', color: '#222222' },
+      'napoli': { name: 'Наполи', code: 'NAP', color: '#12A0D7' },
+      'atalanta': { name: 'Аталанта', code: 'ATA', color: '#1E71B8' },
+      'as roma': { name: 'Рома', code: 'ROM', color: '#8E1F2F' },
+      'lazio': { name: 'Лацио', code: 'LAZ', color: '#87D8F7' },
+      'fiorentina': { name: 'Фиорентина', code: 'FIO', color: '#482E92' },
+      'bologna': { name: 'Болонья', code: 'BOL', color: '#1A2F48' },
+      'bayern munich': { name: 'Бавария', code: 'BAY', color: '#DC052D' },
+      'borussia dortmund': { name: 'Боруссия Д', code: 'BVB', color: '#FDE100' },
+      'bayer leverkusen': { name: 'Байер', code: 'B04', color: '#E32221' },
+      'rb leipzig': { name: 'РБ Лейпциг', code: 'RBL', color: '#DD0741' },
+      'eintracht frankfurt': { name: 'Айнтрахт', code: 'SGE', color: '#E1000F' },
+      'vfb stuttgart': { name: 'Штутгарт', code: 'VFB', color: '#E32219' },
+      'sc freiburg': { name: 'Фрайбург', code: 'SCF', color: '#111827' },
+      'paris saint-germain': { name: 'ПСЖ', code: 'PSG', color: '#004170' },
+      'marseille': { name: 'Марсель', code: 'OM', color: '#2FAEE0' },
+      'as monaco': { name: 'Монако', code: 'ASM', color: '#E51B22' },
+      'lille': { name: 'Лилль', code: 'LIL', color: '#E01E13' },
+      'lyon': { name: 'Лион', code: 'OL', color: '#14387F' },
+      'nice': { name: 'Ницца', code: 'OGC', color: '#D4002A' },
+      'sporting cp': { name: 'Спортинг', code: 'SCP', color: '#008057' },
+      'benfica': { name: 'Бенфика', code: 'SLB', color: '#E21A22' },
+      'fc porto': { name: 'Порту', code: 'POR', color: '#00428C' },
+      'psv eindhoven': { name: 'ПСВ', code: 'PSV', color: '#ED1C24' },
+      'feyenoord': { name: 'Фейеноорд', code: 'FEY', color: '#E30613' },
+      'ajax': { name: 'Аякс', code: 'AJX', color: '#D2122E' },
+      'celtic': { name: 'Селтик', code: 'CEL', color: '#018749' },
+      'club brugge': { name: 'Брюгге', code: 'BRU', color: '#0055A5' },
+      'galatasaray': { name: 'Галатасарай', code: 'GAL', color: '#A90432' }
+    };
+
+    function mapEspnTeam(teamObj) {
+      const rawName = (teamObj && (teamObj.displayName || teamObj.shortDisplayName || teamObj.name)) || 'Club';
+      const key = rawName.toLowerCase().trim();
+      if (ESPN_CLUB_MAP[key]) return { ...ESPN_CLUB_MAP[key] };
+      for (const k of Object.keys(ESPN_CLUB_MAP)) {
+        if (key.includes(k) || k.includes(key)) return { ...ESPN_CLUB_MAP[k] };
+      }
+      const abbr = (teamObj && teamObj.abbreviation) ? String(teamObj.abbreviation).toUpperCase().slice(0, 3) : rawName.slice(0, 3).toUpperCase();
+      const rawColor = (teamObj && teamObj.color) ? ('#' + String(teamObj.color).replace(/^#/, '')) : '#334155';
+      const color = /^#[0-9a-fA-F]{6}$/.test(rawColor) ? rawColor : '#334155';
+      return { name: (teamObj && teamObj.shortDisplayName) || rawName, code: abbr, color };
+    }
+
+    const state = {
+      activeTab: 'match',
+      themeKey: 'lime',
+      layoutStyle: 'pro',
+      matchPhoto: null,
+      newsPhoto: null,
+      homeLogo: null,
+      awayLogo: null,
+      dayMatches: JSON.parse(JSON.stringify(DEFAULT_DAY_MATCHES)),
+      statsRows: JSON.parse(JSON.stringify(DEFAULT_STATS_ROWS)),
+      tableRows: JSON.parse(JSON.stringify(DEFAULT_TABLE_ROWS))
+    };
+
+    const canvas = document.getElementById('card-canvas');
+    const ctx = canvas.getContext('2d');
+    const W = 1080;
+    const H = 1080;
+
+    function escAttr(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-4');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = (hex || '#ffffff').replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16) || 255;
+      const g = parseInt(clean.substring(2, 4), 16) || 255;
+      const b = parseInt(clean.substring(4, 6), 16) || 255;
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    function isLightColor(hex) {
+      const clean = (hex || '#000000').replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16) || 0;
+      const g = parseInt(clean.substring(2, 4), 16) || 0;
+      const b = parseInt(clean.substring(4, 6), 16) || 0;
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 165;
+    }
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + radius, y);
+      c.arcTo(x + w, y, x + w, y + h, radius);
+      c.arcTo(x + w, y + h, x, y + h, radius);
+      c.arcTo(x, y + h, x, y, radius);
+      c.arcTo(x, y, x + w, y, radius);
+      c.closePath();
+    }
+
+    function drawChamferRect(c, x, y, w, h, cut) {
+      const k = Math.min(cut, w / 3, h / 2);
+      c.beginPath();
+      c.moveTo(x + k, y);
+      c.lineTo(x + w, y);
+      c.lineTo(x + w, y + h - k);
+      c.lineTo(x + w - k, y + h);
+      c.lineTo(x, y + h);
+      c.lineTo(x, y + k);
+      c.closePath();
+    }
+
+    function drawSlantedPill(c, x, y, w, h, skew) {
+      const sk = Math.min(skew, w / 3);
+      c.beginPath();
+      c.moveTo(x + sk, y);
+      c.lineTo(x + w, y);
+      c.lineTo(x + w - sk, y + h);
+      c.lineTo(x, y + h);
+      c.closePath();
+    }
+
+    function drawLedDots(c, x, y, w, h, alpha) {
+      c.save();
+      c.fillStyle = `rgba(255,255,255,${alpha})`;
+      const step = 14;
+      for (let py = y; py < y + h; py += step) {
+        for (let px = x; px < x + w; px += step) {
+          c.fillRect(px, py, 2, 2);
+        }
+      }
+      c.restore();
+    }
+
+    function drawScanlines(c, yStart, yEnd, alpha) {
+      c.save();
+      c.fillStyle = `rgba(255,255,255,${alpha})`;
+      for (let y = yStart; y < yEnd; y += 6) {
+        c.fillRect(0, y, W, 1);
+      }
+      c.restore();
+    }
+
+    function drawCoverImage(c, img, yPercent, zoomPercent, dimPercent) {
+      if (!img || !img.complete || img.naturalWidth === 0) {
+        c.fillStyle = '#0B0F14';
+        c.fillRect(0, 0, W, H);
+        return;
+      }
+      const zoom = (zoomPercent || 100) / 100;
+      const scale = Math.max(W / img.naturalWidth, H / img.naturalHeight) * zoom;
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
+      const dx = (W - dw) / 2;
+      const maxOverflowY = Math.max(0, dh - H);
+      const dy = -(maxOverflowY * ((yPercent ?? 25) / 100));
+      c.drawImage(img, dx, dy, dw, dh);
+      if (dimPercent > 0) {
+        c.fillStyle = `rgba(5, 8, 12, ${dimPercent / 100})`;
+        c.fillRect(0, 0, W, H);
+      }
+    }
+
+    function drawEditorialPhoto(c, img, x, y, w, h, yPercent, zoomPercent, dimPercent) {
+      c.save();
+      c.beginPath();
+      c.rect(x, y, w, h);
+      c.clip();
+      if (!img || !img.complete || img.naturalWidth === 0) {
+        c.fillStyle = '#14181F';
+        c.fillRect(x, y, w, h);
+      } else {
+        const zoom = (zoomPercent || 100) / 100;
+        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        const dx = x + (w - dw) / 2;
+        const maxOverflowY = Math.max(0, dh - h);
+        const dy = y - (maxOverflowY * ((yPercent ?? 25) / 100));
+        c.drawImage(img, dx, dy, dw, dh);
+        if (dimPercent > 0) {
+          c.fillStyle = `rgba(5, 8, 12, ${dimPercent / 100})`;
+          c.fillRect(x, y, w, h);
+        }
+      }
+      c.restore();
+    }
+
+    function drawClubCrest(c, cx, cy, size, code, color, customImg) {
+      c.save();
+      if (customImg && customImg.complete && customImg.naturalWidth > 0) {
+        const ratio = Math.min(size / customImg.naturalWidth, size / customImg.naturalHeight);
+        const dw = customImg.naturalWidth * ratio;
+        const dh = customImg.naturalHeight * ratio;
+        c.shadowColor = 'rgba(0,0,0,0.65)';
+        c.shadowBlur = 14;
+        c.drawImage(customImg, cx - dw / 2, cy - dh / 2, dw, dh);
+        c.restore();
+        return;
+      }
+
+      const r = size * 0.48;
+      c.beginPath();
+      c.moveTo(cx, cy - r);
+      c.lineTo(cx + r * 0.86, cy - r * 0.72);
+      c.lineTo(cx + r * 0.78, cy + r * 0.25);
+      c.quadraticCurveTo(cx + r * 0.55, cy + r * 0.78, cx, cy + r);
+      c.quadraticCurveTo(cx - r * 0.55, cy + r * 0.78, cx - r * 0.78, cy + r * 0.25);
+      c.lineTo(cx - r * 0.86, cy - r * 0.72);
+      c.closePath();
+
+      c.shadowColor = 'rgba(0,0,0,0.55)';
+      c.shadowBlur = 14;
+      c.fillStyle = color || '#2563EB';
+      c.fill();
+
+      c.shadowBlur = 0;
+      c.lineWidth = Math.max(2, size * 0.045);
+      c.strokeStyle = 'rgba(255,255,255,0.92)';
+      c.stroke();
+
+      c.font = `900 ${Math.round(size * 0.28)}px "Montserrat", sans-serif`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillStyle = isLightColor(color) ? '#0B0E11' : '#FFFFFF';
+      c.fillText((code || 'FC').toUpperCase().slice(0, 4), cx, cy + 1);
+      c.restore();
+    }
+
+    function wrapText(c, text, maxWidth) {
+      const words = text.trim().split(/\s+/).filter(Boolean);
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (c.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function drawProWatermark(c, theme) {
+      const bw = 152;
+      const bh = 56;
+      const bx = W - bw - 36;
+      const by = 36;
+
+      c.save();
+      drawChamferRect(c, bx, by, bw, bh, 12);
+      c.fillStyle = 'rgba(8, 11, 15, 0.88)';
+      c.fill();
+      c.lineWidth = 2;
+      c.strokeStyle = theme.accent;
+      c.shadowColor = theme.accent;
+      c.shadowBlur = 14;
+      c.stroke();
+
+      c.shadowBlur = 0;
+      drawSlantedPill(c, bx + 10, by + 12, 10, bh - 24, 4);
+      c.fillStyle = theme.accent;
+      c.fill();
+
+      c.font = '800 28px "JetBrains Mono", "Montserrat", monospace';
+      c.textBaseline = 'middle';
+      c.textAlign = 'right';
+      c.fillStyle = '#FFFFFF';
+      c.fillText('90', bx + 86, by + bh / 2 + 1);
+
+      c.textAlign = 'left';
+      c.fillStyle = theme.accent;
+      c.shadowColor = theme.accent;
+      c.shadowBlur = 10;
+      c.fillText('+5', bx + 88, by + bh / 2 + 1);
+      c.restore();
+    }
+
+    function drawPosterWatermark(c, theme) {
+      const bx = W - 48;
+      const by = 48;
+      c.save();
+      c.textBaseline = 'top';
+      c.font = '900 34px "Unbounded", "Montserrat", sans-serif';
+      const wPlus = c.measureText('+5').width;
+      c.shadowColor = 'rgba(0,0,0,0.85)';
+      c.shadowBlur = 16;
+      c.textAlign = 'right';
+      c.fillStyle = theme.accent;
+      c.fillText('+5', bx, by);
+      c.fillStyle = '#FFFFFF';
+      c.fillText('90', bx - wPlus - 2, by);
+      c.shadowColor = theme.accent;
+      c.shadowBlur = 12;
+      c.fillStyle = theme.accent;
+      c.fillRect(bx - wPlus, by + 40, wPlus, 4);
+      c.restore();
+    }
+
+    function getMatchFields() {
+      return {
+        tourney: document.getElementById('m-tourney').value.trim(),
+        stage: document.getElementById('m-stage').value.trim(),
+        photoY: Number(document.getElementById('m-photo-y').value) || 0,
+        photoZoom: Number(document.getElementById('m-photo-zoom').value) || 100,
+        photoDim: Number(document.getElementById('m-photo-dim').value) || 0,
+        hScore: document.getElementById('m-home-score').value || '0',
+        aScore: document.getElementById('m-away-score').value || '0',
+        hName: document.getElementById('m-home-name').value.trim() || 'Команда 1',
+        aName: document.getElementById('m-away-name').value.trim() || 'Команда 2',
+        hCode: document.getElementById('m-home-code').value.trim() || 'HOM',
+        aCode: document.getElementById('m-away-code').value.trim() || 'AWY',
+        hColor: document.getElementById('m-home-color').value,
+        aColor: document.getElementById('m-away-color').value,
+        showXg: document.getElementById('m-show-xg').checked,
+        hxg: document.getElementById('m-home-xg').value.trim(),
+        axg: document.getElementById('m-away-xg').value.trim(),
+        homeScorers: document.getElementById('m-home-scorers').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4),
+        awayScorers: document.getElementById('m-away-scorers').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4)
+      };
+    }
+
+    /* ================= 90+5 PRO STYLE ================= */
+    function renderProMatchCard(theme) {
+      const m = getMatchFields();
+      drawCoverImage(ctx, state.matchPhoto, m.photoY, m.photoZoom, m.photoDim);
+
+      const topGrad = ctx.createLinearGradient(0, 0, 0, 210);
+      topGrad.addColorStop(0, 'rgba(6, 9, 13, 0.78)');
+      topGrad.addColorStop(1, 'rgba(6, 9, 13, 0)');
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(0, 0, W, 210);
+
+      const botGrad = ctx.createLinearGradient(0, 440, 0, H);
+      botGrad.addColorStop(0, 'rgba(7, 10, 14, 0)');
+      botGrad.addColorStop(0.36, 'rgba(7, 10, 14, 0.80)');
+      botGrad.addColorStop(0.58, 'rgba(7, 10, 14, 0.96)');
+      botGrad.addColorStop(1, '#06080B');
+      ctx.fillStyle = botGrad;
+      ctx.fillRect(0, 440, W, H - 440);
+
+      const glowLeft = ctx.createRadialGradient(185, 910, 15, 185, 910, 260);
+      glowLeft.addColorStop(0, hexToRgba(m.hColor, 0.34));
+      glowLeft.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glowLeft;
+      ctx.fillRect(0, 660, W / 2, H - 660);
+
+      const glowRight = ctx.createRadialGradient(W - 185, 910, 15, W - 185, 910, 260);
+      glowRight.addColorStop(0, hexToRgba(m.aColor, 0.34));
+      glowRight.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glowRight;
+      ctx.fillRect(W / 2, 660, W / 2, H - 660);
+
+      drawScanlines(ctx, 730, H, 0.025);
+      drawLedDots(ctx, 0, 740, W, H - 740, 0.032);
+
+      if (m.tourney || m.stage) {
+        ctx.save();
+        ctx.font = '800 21px "Rubik", "Montserrat", sans-serif';
+        const tw1 = ctx.measureText(m.tourney.toUpperCase()).width;
+        ctx.font = '700 15px "Montserrat", sans-serif';
+        const tw2 = ctx.measureText(m.stage.toUpperCase()).width;
+        const maxBoxW = W - 260;
+        const boxW = Math.min(maxBoxW, Math.max(tw1, tw2) + 68);
+
+        drawChamferRect(ctx, 36, 36, boxW, 64, 12);
+        ctx.fillStyle = 'rgba(8, 11, 15, 0.84)';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.stroke();
+
+        drawSlantedPill(ctx, 48, 48, 8, 40, 5);
+        ctx.fillStyle = theme.accent;
+        ctx.fill();
+        drawSlantedPill(ctx, 60, 48, 5, 40, 5);
+        ctx.fillStyle = hexToRgba(theme.accent, 0.45);
+        ctx.fill();
+
+        const textMax = boxW - 56;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.font = '800 21px "Rubik", "Montserrat", sans-serif';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(m.tourney.toUpperCase(), 76, 45, textMax);
+        ctx.font = '700 15px "Montserrat", sans-serif';
+        ctx.fillStyle = '#CBD5E1';
+        ctx.fillText(m.stage.toUpperCase(), 76, 73, textMax);
+        ctx.restore();
+      }
+
+      drawProWatermark(ctx, theme);
+
+      const dividerY = 758;
+      ctx.save();
+      ctx.font = '700 22px "Rubik", "Montserrat", sans-serif';
+      ctx.textBaseline = 'bottom';
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 8;
+
+      ctx.textAlign = 'left';
+      m.homeScorers.forEach((line, idx) => {
+        const y = dividerY - 22 - (m.homeScorers.length - 1 - idx) * 32;
+        drawSlantedPill(ctx, 40, y - 18, 8, 15, 3);
+        ctx.fillStyle = theme.accent;
+        ctx.fill();
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillText(line, 58, y, 310);
+      });
+
+      ctx.textAlign = 'right';
+      m.awayScorers.forEach((line, idx) => {
+        const y = dividerY - 22 - (m.awayScorers.length - 1 - idx) * 32;
+        drawSlantedPill(ctx, W - 48, y - 18, 8, 15, 3);
+        ctx.fillStyle = theme.accent;
+        ctx.fill();
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillText(line, W - 58, y, 310);
+      });
+      ctx.restore();
+
+      ctx.save();
+      const beam = ctx.createLinearGradient(36, 0, W - 36, 0);
+      beam.addColorStop(0, 'rgba(255,255,255,0.04)');
+      beam.addColorStop(0.25, hexToRgba(m.hColor, 0.75));
+      beam.addColorStop(0.5, theme.accent);
+      beam.addColorStop(0.75, hexToRgba(m.aColor, 0.75));
+      beam.addColorStop(1, 'rgba(255,255,255,0.04)');
+      ctx.fillStyle = beam;
+      ctx.shadowColor = theme.accent;
+      ctx.shadowBlur = 12;
+      ctx.fillRect(36, dividerY, W - 72, 3);
+      ctx.restore();
+
+      if (m.showXg && (m.hxg || m.axg)) {
+        const capW = 316;
+        const capH = 44;
+        const capX = (W - capW) / 2;
+        const capY = dividerY - capH / 2;
+
+        ctx.save();
+        drawSlantedPill(ctx, capX, capY, capW, capH, 14);
+        ctx.fillStyle = '#0B0F14';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = theme.accent;
+        ctx.shadowColor = theme.glow;
+        ctx.shadowBlur = 14;
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+        drawSlantedPill(ctx, W / 2 - 38, capY + 5, 76, capH - 10, 8);
+        ctx.fillStyle = theme.accent;
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 17px "JetBrains Mono", monospace';
+        ctx.fillStyle = theme.accentText;
+        ctx.fillText('xG', W / 2, capY + capH / 2 + 1);
+
+        ctx.font = '800 22px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(m.hxg || '0.00', capX + 64, capY + capH / 2 + 1);
+        ctx.fillText(m.axg || '0.00', capX + capW - 64, capY + capH / 2 + 1);
+        ctx.restore();
+      }
+
+      const scoreY = 900;
+      drawClubCrest(ctx, 185, scoreY - 4, 168, m.hCode, m.hColor, state.homeLogo);
+      drawClubCrest(ctx, W - 185, scoreY - 4, 168, m.aCode, m.aColor, state.awayLogo);
+
+      ctx.save();
+      ctx.textBaseline = 'middle';
+      ctx.font = 'italic 900 164px "Rubik", "Montserrat", sans-serif';
+      const colonW = ctx.measureText(':').width;
+      const gapScore = 10;
+
+      const scGlow = ctx.createRadialGradient(W / 2, scoreY, 10, W / 2, scoreY, 190);
+      scGlow.addColorStop(0, theme.glow);
+      scGlow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = scGlow;
+      ctx.fillRect(W / 2 - 200, scoreY - 120, 400, 240);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = theme.accent;
+      ctx.shadowColor = theme.accent;
+      ctx.shadowBlur = 22;
+      ctx.fillText(':', W / 2, scoreY - 10);
+
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'right';
+      ctx.fillText(String(m.hScore), W / 2 - colonW / 2 - gapScore, scoreY + 2);
+      ctx.textAlign = 'left';
+      ctx.fillText(String(m.aScore), W / 2 + colonW / 2 + gapScore, scoreY + 2);
+      ctx.restore();
+
+      ctx.save();
+      ctx.font = '800 30px "Rubik", "Montserrat", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(m.hName.toUpperCase(), 185, 1002, 300);
+      ctx.fillText(m.aName.toUpperCase(), W - 185, 1002, 300);
+
+      drawSlantedPill(ctx, 185 - 38, 1042, 76, 4, 2);
+      ctx.fillStyle = m.hColor;
+      ctx.fill();
+      drawSlantedPill(ctx, W - 185 - 38, 1042, 76, 4, 2);
+      ctx.fillStyle = m.aColor;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderProStatsCard(theme) {
+      const m = getMatchFields();
+      const sTitle = document.getElementById('s-title').value.trim() || 'МАТЧ СТАТИСТИКАСЫ';
+
+      // Carbon Stadium Background
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#0D1218');
+      bg.addColorStop(0.5, '#080B0F');
+      bg.addColorStop(1, '#05070A');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const flood = ctx.createRadialGradient(W / 2, 120, 40, W / 2, 180, 620);
+      flood.addColorStop(0, theme.glow);
+      flood.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = flood;
+      ctx.fillRect(0, 0, W, 700);
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.024)';
+      ctx.lineWidth = 42;
+      for (let x = -400; x < W + 400; x += 140) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - 320, H); ctx.stroke();
+      }
+      ctx.restore();
+      drawScanlines(ctx, 0, H, 0.02);
+
+      drawProWatermark(ctx, theme);
+
+      // Header
+      ctx.save();
+      drawSlantedPill(ctx, 40, 40, 10, 60, 6);
+      ctx.fillStyle = theme.accent;
+      ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = 'italic 900 38px "Rubik", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(sTitle.toUpperCase(), 64, 36, W - 260);
+      ctx.font = '700 16px "JetBrains Mono", monospace';
+      ctx.fillStyle = theme.accent;
+      ctx.fillText([m.tourney, m.stage].filter(Boolean).join(' • ').toUpperCase(), 66, 84, W - 260);
+      ctx.restore();
+
+      // Top Matchup Score Header Band
+      const bandY = 136;
+      const bandH = 148;
+      ctx.save();
+      drawChamferRect(ctx, 40, bandY, W - 80, bandH, 16);
+      ctx.fillStyle = 'rgba(13, 18, 25, 0.92)';
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.stroke();
+
+      // Club Glows inside band
+      ctx.fillStyle = m.hColor;
+      ctx.fillRect(40, bandY + 18, 6, bandH - 36);
+      ctx.fillStyle = m.aColor;
+      ctx.fillRect(W - 46, bandY + 18, 6, bandH - 36);
+
+      drawClubCrest(ctx, 130, bandY + bandH / 2, 96, m.hCode, m.hColor, state.homeLogo);
+      drawClubCrest(ctx, W - 130, bandY + bandH / 2, 96, m.aCode, m.aColor, state.awayLogo);
+
+      ctx.textBaseline = 'middle';
+      ctx.font = '800 28px "Rubik", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'left';
+      ctx.fillText(m.hName.toUpperCase(), 196, bandY + bandH / 2, 230);
+      ctx.textAlign = 'right';
+      ctx.fillText(m.aName.toUpperCase(), W - 196, bandY + bandH / 2, 230);
+
+      // Center score capsule
+      drawSlantedPill(ctx, W / 2 - 96, bandY + 26, 192, 96, 14);
+      ctx.fillStyle = '#070A0E';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = theme.accent;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.font = 'italic 900 58px "Rubik", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(`${m.hScore}:${m.aScore}`, W / 2, bandY + bandH / 2 + 2);
+      ctx.restore();
+
+      // Stat Comparison Bars
+      const rows = state.statsRows;
+      const count = Math.max(1, rows.length);
+      const startY = 320;
+      const availH = H - startY - 56;
+      const rowStep = Math.min(114, Math.floor(availH / count));
+      const totalH = rowStep * count;
+      const offsetY = startY + Math.max(0, Math.floor((availH - totalH) / 2));
+
+      rows.forEach((r, idx) => {
+        const y = offsetY + idx * rowStep;
+        const hv = parseFloat(String(r.home).replace(',', '.').replace(/[^0-9.]/g, '')) || 0;
+        const av = parseFloat(String(r.away).replace(',', '.').replace(/[^0-9.]/g, '')) || 0;
+        const sum = hv + av;
+        const ratio = sum > 0 ? hv / sum : 0.5;
+        const homeLeads = hv > av;
+        const awayLeads = av > hv;
+
+        ctx.save();
+        ctx.textBaseline = 'middle';
+        // Values & Label
+        ctx.font = '800 30px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = homeLeads ? theme.accent : '#FFFFFF';
+        ctx.fillText(String(r.home || '0'), 44, y + 24);
+
+        ctx.textAlign = 'center';
+        ctx.font = '800 20px "Rubik", "Montserrat", sans-serif';
+        ctx.fillStyle = '#CBD5E1';
+        ctx.fillText((r.label || '').toUpperCase(), W / 2, y + 24, 620);
+
+        ctx.textAlign = 'right';
+        ctx.font = '800 30px "JetBrains Mono", monospace';
+        ctx.fillStyle = awayLeads ? theme.accent : '#FFFFFF';
+        ctx.fillText(String(r.away || '0'), W - 44, y + 24);
+
+        // Dual Slanted Progress Bar
+        const bx = 44;
+        const bw = W - 88;
+        const by = y + 52;
+        const bh = 16;
+
+        drawSlantedPill(ctx, bx, by, bw, bh, 8);
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.fill();
+
+        const splitW = Math.max(24, Math.min(bw - 24, Math.round(bw * ratio)));
+        drawSlantedPill(ctx, bx, by, splitW - 4, bh, 8);
+        ctx.fillStyle = homeLeads ? theme.accent : '#475569';
+        if (homeLeads) { ctx.shadowColor = theme.glow; ctx.shadowBlur = 12; }
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        drawSlantedPill(ctx, bx + splitW + 4, by, bw - splitW - 4, bh, 8);
+        ctx.fillStyle = awayLeads ? theme.accent : '#475569';
+        if (awayLeads) { ctx.shadowColor = theme.glow; ctx.shadowBlur = 12; }
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    function renderProDayCard(theme) {
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#0D1218');
+      bg.addColorStop(0.5, '#080B0F');
+      bg.addColorStop(1, '#05070A');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const flood = ctx.createRadialGradient(W / 2, 0, 30, W / 2, 120, 620);
+      flood.addColorStop(0, theme.glow);
+      flood.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = flood;
+      ctx.fillRect(0, 0, W, 640);
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.025)';
+      ctx.lineWidth = 42;
+      for (let x = -400; x < W + 400; x += 140) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - 320, H); ctx.stroke();
+      }
+      ctx.restore();
+
+      drawScanlines(ctx, 0, H, 0.022);
+      drawProWatermark(ctx, theme);
+
+      const title = document.getElementById('d-title').value.trim() || 'КҮН ҚОРЫТЫНДЫСЫ';
+      const subtitle = document.getElementById('d-subtitle').value.trim();
+      const showXg = document.getElementById('d-show-xg').checked;
+
+      ctx.save();
+      drawSlantedPill(ctx, 40, 40, 10, 64, 6);
+      ctx.fillStyle = theme.accent;
+      ctx.shadowColor = theme.accent;
+      ctx.shadowBlur = 12;
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = 'italic 900 46px "Rubik", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(title.toUpperCase(), 64, 34, W - 270);
+
+      if (subtitle) {
+        ctx.font = '700 18px "JetBrains Mono", "Montserrat", monospace';
+        ctx.fillStyle = theme.accent;
+        ctx.fillText(subtitle.toUpperCase(), 66, 88, W - 270);
+      }
+      ctx.restore();
+
+      const matches = state.dayMatches;
+      const count = Math.max(1, matches.length);
+      const startY = 142;
+      const availH = H - startY - 36;
+      const gap = count > 7 ? 10 : 14;
+      const rowH = Math.min(104, Math.floor((availH - gap * (count - 1)) / count));
+      const totalH = count * rowH + (count - 1) * gap;
+      const offsetY = startY + Math.max(0, Math.floor((availH - totalH) / 2));
+
+      matches.forEach((m, i) => {
+        const ry = offsetY + i * (rowH + gap);
+        const rx = 38;
+        const rw = W - 76;
+        const cy = ry + rowH / 2;
+
+        ctx.save();
+        drawChamferRect(ctx, rx, ry, rw, rowH, 14);
+        ctx.fillStyle = 'rgba(13, 18, 25, 0.90)';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+        ctx.stroke();
+
+        ctx.fillStyle = m.hColor;
+        ctx.fillRect(rx, ry + 14, 5, rowH - 28);
+        ctx.fillStyle = m.aColor;
+        ctx.fillRect(rx + rw - 5, ry + 14, 5, rowH - 28);
+
+        const capW = 166;
+        const capH = rowH - 12;
+        drawSlantedPill(ctx, W / 2 - capW / 2, ry + 6, capW, capH, 12);
+        ctx.fillStyle = '#070A0E';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = hexToRgba(theme.accent, 0.5);
+        ctx.stroke();
+
+        const parts = (m.score || '0:0').split(/[:\-]/);
+        const hs = (parts[0] || '0').trim();
+        const as = (parts[1] || '0').trim();
+
+        const scoreFont = rowH < 82 ? 32 : 38;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `italic 900 ${scoreFont}px "Rubik", "Montserrat", sans-serif`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(`${hs}:${as}`, W / 2, showXg ? cy - 10 : cy + 1);
+
+        if (showXg) {
+          ctx.font = '700 14px "JetBrains Mono", monospace';
+          ctx.fillStyle = theme.accent;
+          ctx.fillText(`${m.hxg || '0.00'} xG ${m.axg || '0.00'}`, W / 2, cy + (rowH < 82 ? 19 : 23));
+        }
+
+        const shieldSz = Math.min(54, rowH - 22);
+        drawClubCrest(ctx, W / 2 - 126, cy, shieldSz, m.hCode, m.hColor, null);
+        drawClubCrest(ctx, W / 2 + 126, cy, shieldSz, m.aCode, m.aColor, null);
+
+        const nameFont = rowH < 82 ? 22 : 26;
+        ctx.font = `800 ${nameFont}px "Rubik", "Montserrat", sans-serif`;
+        ctx.fillStyle = '#F8FAFC';
+
+        ctx.textAlign = 'right';
+        ctx.fillText(m.home.toUpperCase(), W / 2 - 170, cy + 1, 290);
+
+        ctx.textAlign = 'left';
+        ctx.fillText(m.away.toUpperCase(), W / 2 + 170, cy + 1, 290);
+        ctx.restore();
+      });
+    }
+
+    function renderProNewsCard(theme) {
+      const photoY = Number(document.getElementById('n-photo-y').value) || 0;
+      const photoZoom = Number(document.getElementById('n-photo-zoom').value) || 100;
+      const photoDim = Number(document.getElementById('n-photo-dim').value) || 0;
+      drawCoverImage(ctx, state.newsPhoto, photoY, photoZoom, photoDim);
+
+      const topGrad = ctx.createLinearGradient(0, 0, 0, 200);
+      topGrad.addColorStop(0, 'rgba(6, 9, 13, 0.72)');
+      topGrad.addColorStop(1, 'rgba(6, 9, 13, 0)');
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(0, 0, W, 200);
+
+      const botGrad = ctx.createLinearGradient(0, 350, 0, H);
+      botGrad.addColorStop(0, 'rgba(7, 10, 14, 0)');
+      botGrad.addColorStop(0.38, 'rgba(7, 10, 14, 0.78)');
+      botGrad.addColorStop(0.68, 'rgba(7, 10, 14, 0.96)');
+      botGrad.addColorStop(1, '#06080B');
+      ctx.fillStyle = botGrad;
+      ctx.fillRect(0, 350, W, H - 350);
+
+      drawScanlines(ctx, 640, H, 0.025);
+      drawProWatermark(ctx, theme);
+
+      const tag = document.getElementById('n-tag').value.trim();
+      const headline = document.getElementById('n-headline').value.trim();
+      const source = document.getElementById('n-source').value.trim();
+      const handle = document.getElementById('n-handle').value.trim();
+      const fontSize = Number(document.getElementById('n-fontsize').value) || 46;
+
+      const padX = 48;
+      const maxTextW = W - padX * 2;
+      const lineH = Math.round(fontSize * 1.18);
+
+      ctx.save();
+      ctx.font = `italic 900 ${fontSize}px "Rubik", "Montserrat", sans-serif`;
+      const lines = wrapText(ctx, headline.toUpperCase(), maxTextW).slice(0, 5);
+      const footerY = H - 56;
+      const headlineBottomY = footerY - 54;
+      const headlineTopY = headlineBottomY - lines.length * lineH;
+
+      if (tag) {
+        ctx.font = 'italic 800 22px "Rubik", "Montserrat", sans-serif';
+        const pillW = Math.min(maxTextW, ctx.measureText(tag.toUpperCase()).width + 46);
+        const pillH = 44;
+        const pillY = headlineTopY - pillH - 20;
+
+        drawSlantedPill(ctx, padX, pillY, pillW, pillH, 12);
+        ctx.fillStyle = theme.accent;
+        ctx.shadowColor = theme.glow;
+        ctx.shadowBlur = 16;
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = theme.accentText;
+        ctx.fillText(tag.toUpperCase(), padX + 24, pillY + pillH / 2 + 1, pillW - 36);
+      }
+
+      ctx.font = `italic 900 ${fontSize}px "Rubik", "Montserrat", sans-serif`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 14;
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, padX, headlineTopY + idx * lineH);
+      });
+
+      ctx.shadowBlur = 0;
+      const beam = ctx.createLinearGradient(padX, 0, W - padX, 0);
+      beam.addColorStop(0, theme.accent);
+      beam.addColorStop(0.45, hexToRgba(theme.accent, 0.35));
+      beam.addColorStop(1, 'rgba(255,255,255,0.10)');
+      ctx.fillStyle = beam;
+      ctx.fillRect(padX, footerY - 24, maxTextW, 3);
+
+      ctx.font = '700 20px "Montserrat", sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#CBD5E1';
+      ctx.textAlign = 'left';
+      ctx.fillText(source, padX, footerY + 6, maxTextW * 0.65);
+
+      ctx.font = '800 21px "JetBrains Mono", monospace';
+      ctx.fillStyle = theme.accent;
+      ctx.textAlign = 'right';
+      ctx.fillText(handle, W - padX, footerY + 6);
+      ctx.restore();
+    }
+
+    /* ================= POSTER STYLE ================= */
+    function renderPosterMatchCard(theme) {
+      const m = getMatchFields();
+      drawCoverImage(ctx, state.matchPhoto, m.photoY, m.photoZoom, m.photoDim);
+
+      const topGrad = ctx.createLinearGradient(0, 0, 0, 230);
+      topGrad.addColorStop(0, 'rgba(6, 8, 12, 0.78)');
+      topGrad.addColorStop(1, 'rgba(6, 8, 12, 0)');
+      ctx.fillStyle = topGrad;
+      ctx.fillRect(0, 0, W, 230);
+
+      const botGrad = ctx.createLinearGradient(0, 420, 0, H);
+      botGrad.addColorStop(0, 'rgba(6, 8, 12, 0)');
+      botGrad.addColorStop(0.42, 'rgba(6, 8, 12, 0.72)');
+      botGrad.addColorStop(0.75, 'rgba(6, 8, 12, 0.94)');
+      botGrad.addColorStop(1, 'rgba(5, 7, 10, 0.99)');
+      ctx.fillStyle = botGrad;
+      ctx.fillRect(0, 420, W, H - 420);
+
+      const glow = ctx.createRadialGradient(140, H - 80, 20, 140, H - 80, 480);
+      glow.addColorStop(0, theme.glow);
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 460, W, H - 460);
+
+      if (m.tourney || m.stage) {
+        ctx.save();
+        ctx.fillStyle = theme.accent;
+        ctx.fillRect(48, 48, 5, 48);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.font = '800 21px "Unbounded", "Montserrat", sans-serif';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(m.tourney.toUpperCase(), 68, 47, 700);
+        ctx.font = '700 16px "Montserrat", sans-serif';
+        ctx.fillStyle = '#CBD5E1';
+        ctx.fillText(m.stage.toUpperCase(), 68, 77, 700);
+        ctx.restore();
+      }
+      drawPosterWatermark(ctx, theme);
+
+      const leftX = 52;
+      ctx.save();
+      drawRoundRect(ctx, leftX, 686, 94, 34, 6);
+      ctx.fillStyle = theme.accent;
+      ctx.fill();
+      ctx.font = '900 16px "Unbounded", "Montserrat", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = theme.accentText;
+      ctx.fillText('FT', leftX + 47, 704);
+      ctx.restore();
+
+      drawClubCrest(ctx, leftX + 148, 703, 66, m.hCode, m.hColor, state.homeLogo);
+      drawClubCrest(ctx, leftX + 248, 703, 66, m.aCode, m.aColor, state.awayLogo);
+
+      ctx.save();
+      ctx.font = '900 144px "Unbounded", "Montserrat", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#FFFFFF';
+      const wH = ctx.measureText(String(m.hScore)).width;
+      ctx.fillText(String(m.hScore), leftX - 4, 742);
+      ctx.fillStyle = theme.accent;
+      const wDash = ctx.measureText('—').width;
+      ctx.fillText('—', leftX + wH + 10, 742);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(String(m.aScore), leftX + wH + wDash + 24, 742);
+      ctx.restore();
+
+      ctx.save();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = '800 30px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(`${m.hName.toUpperCase()} / ${m.aName.toUpperCase()}`, leftX, 916, 620);
+
+      if (m.showXg && (m.hxg || m.axg)) {
+        ctx.font = '700 20px "Montserrat", sans-serif';
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillText('xG', leftX, 976);
+        ctx.font = '800 22px "Unbounded", "Montserrat", sans-serif';
+        ctx.fillStyle = theme.accent;
+        ctx.fillText(`${m.hxg || '0.00'} — ${m.axg || '0.00'}`, leftX + 42, 974);
+      }
+      ctx.restore();
+
+      const allScorers = [
+        ...m.homeScorers.map(t => ({ text: t, accent: m.hColor })),
+        ...m.awayScorers.map(t => ({ text: t, accent: m.aColor }))
+      ].slice(0, 6);
+
+      if (allScorers.length > 0) {
+        ctx.save();
+        const rightX = W - 52;
+        const bottomY = 1002;
+        const step = 36;
+        const topScorerY = bottomY - (allScorers.length - 1) * step;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.font = '800 15px "Unbounded", "Montserrat", sans-serif';
+        ctx.fillStyle = theme.accent;
+        ctx.fillText('ГОЛДАР', rightX, topScorerY - 34);
+        ctx.font = '700 21px "Montserrat", sans-serif';
+        allScorers.forEach((sc, idx) => {
+          const y = topScorerY + idx * step;
+          ctx.fillStyle = '#F1F5F9';
+          ctx.fillText(sc.text, rightX - 18, y, 340);
+          drawRoundRect(ctx, rightX - 6, y - 20, 6, 18, 3);
+          ctx.fillStyle = sc.accent;
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+    }
+
+    function renderPosterDayCard(theme) {
+      drawCoverImage(ctx, state.matchPhoto, 35, 100, 0);
+      const ov = ctx.createLinearGradient(0, 0, 0, H);
+      ov.addColorStop(0, 'rgba(6, 9, 14, 0.84)');
+      ov.addColorStop(1, 'rgba(5, 7, 11, 0.96)');
+      ctx.fillStyle = ov;
+      ctx.fillRect(0, 0, W, H);
+      drawPosterWatermark(ctx, theme);
+
+      const title = document.getElementById('d-title').value.trim() || 'КҮН ҚОРЫТЫНДЫСЫ';
+      const subtitle = document.getElementById('d-subtitle').value.trim();
+      const showXg = document.getElementById('d-show-xg').checked;
+
+      ctx.save();
+      ctx.fillStyle = theme.accent;
+      ctx.fillRect(48, 48, 6, 82);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = '900 44px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(title.toUpperCase(), 70, 44, W - 270);
+      if (subtitle) {
+        ctx.font = '700 19px "Montserrat", sans-serif';
+        ctx.fillStyle = theme.accent;
+        ctx.fillText(subtitle.toUpperCase(), 72, 102, W - 270);
+      }
+      ctx.restore();
+
+      const matches = state.dayMatches;
+      const count = Math.max(1, matches.length);
+      const startY = 166;
+      const availH = H - 46 - startY;
+      const rowH = Math.min(118, Math.floor(availH / count));
+      const totalH = rowH * count;
+      const offsetY = startY + Math.max(0, Math.floor((availH - totalH) / 2));
+
+      matches.forEach((m, i) => {
+        const ry = offsetY + i * rowH;
+        const cy = ry + rowH / 2;
+        ctx.save();
+        ctx.fillStyle = i === 0 ? theme.accent : 'rgba(255,255,255,0.12)';
+        ctx.fillRect(48, ry, W - 96, i === 0 ? 2 : 1);
+
+        const parts = (m.score || '0:0').split(/[:\-]/);
+        const hs = (parts[0] || '0').trim();
+        const as = (parts[1] || '0').trim();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `900 ${rowH < 86 ? 34 : 42}px "Unbounded", "Montserrat", sans-serif`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(`${hs} : ${as}`, W / 2, showXg ? cy - 10 : cy + 1);
+        if (showXg) {
+          ctx.font = '700 15px "Montserrat", sans-serif';
+          ctx.fillStyle = theme.accent;
+          ctx.fillText(`xG  ${m.hxg || '0.00'}  •  ${m.axg || '0.00'}`, W / 2, cy + (rowH < 86 ? 20 : 25));
+        }
+
+        const shieldSz = Math.min(54, rowH - 24);
+        drawClubCrest(ctx, W / 2 - 134, cy, shieldSz, m.hCode, m.hColor, null);
+        drawClubCrest(ctx, W / 2 + 134, cy, shieldSz, m.aCode, m.aColor, null);
+
+        ctx.font = `800 ${rowH < 86 ? 22 : 26}px "Montserrat", sans-serif`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'right';
+        ctx.fillText(m.home.toUpperCase(), W / 2 - 180, cy + 1, 300);
+        ctx.textAlign = 'left';
+        ctx.fillText(m.away.toUpperCase(), W / 2 + 180, cy + 1, 300);
+        ctx.restore();
+      });
+    }
+
+    function renderPosterNewsCard(theme) {
+      const photoY = Number(document.getElementById('n-photo-y').value) || 0;
+      const photoZoom = Number(document.getElementById('n-photo-zoom').value) || 100;
+      const photoDim = Number(document.getElementById('n-photo-dim').value) || 0;
+      drawCoverImage(ctx, state.newsPhoto, photoY, photoZoom, photoDim);
+
+      const botGrad = ctx.createLinearGradient(0, 340, 0, H);
+      botGrad.addColorStop(0, 'rgba(6, 8, 12, 0)');
+      botGrad.addColorStop(0.40, 'rgba(6, 8, 12, 0.76)');
+      botGrad.addColorStop(0.72, 'rgba(6, 8, 12, 0.96)');
+      botGrad.addColorStop(1, '#05070A');
+      ctx.fillStyle = botGrad;
+      ctx.fillRect(0, 340, W, H - 340);
+
+      drawPosterWatermark(ctx, theme);
+
+      const tag = document.getElementById('n-tag').value.trim();
+      const headline = document.getElementById('n-headline').value.trim();
+      const source = document.getElementById('n-source').value.trim();
+      const handle = document.getElementById('n-handle').value.trim();
+      const fontSize = Number(document.getElementById('n-fontsize').value) || 46;
+      const padX = 52;
+      const maxTextW = W - padX * 2;
+      const lineH = Math.round(fontSize * 1.22);
+
+      ctx.save();
+      ctx.font = `900 ${fontSize}px "Unbounded", "Montserrat", sans-serif`;
+      const lines = wrapText(ctx, headline, maxTextW).slice(0, 5);
+      const footerY = H - 56;
+      const headlineTopY = footerY - 56 - lines.length * lineH;
+
+      if (tag) {
+        const tagY = headlineTopY - 52;
+        ctx.fillStyle = theme.accent;
+        ctx.fillRect(padX, tagY, 6, 32);
+        ctx.font = '800 22px "Unbounded", "Montserrat", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = theme.accent;
+        ctx.fillText(tag.toUpperCase(), padX + 18, tagY + 17);
+      }
+
+      ctx.font = `900 ${fontSize}px "Unbounded", "Montserrat", sans-serif`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#FFFFFF';
+      lines.forEach((line, idx) => ctx.fillText(line, padX, headlineTopY + idx * lineH));
+
+      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.fillRect(padX, footerY - 24, maxTextW, 1.5);
+      ctx.fillStyle = theme.accent;
+      ctx.fillRect(padX, footerY - 24, 96, 2.5);
+
+      ctx.font = '600 21px "Montserrat", sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#CBD5E1';
+      ctx.textAlign = 'left';
+      ctx.fillText(source, padX, footerY + 6, maxTextW * 0.65);
+      ctx.font = '800 21px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillStyle = theme.accent;
+      ctx.textAlign = 'right';
+      ctx.fillText(handle, W - padX, footerY + 6);
+      ctx.restore();
+    }
+
+    /* ================= EDITORIAL STYLE ================= */
+    function renderEditorialMatchCard(theme) {
+      const m = getMatchFields();
+      ctx.fillStyle = '#0D0F12';
+      ctx.fillRect(0, 0, W, H);
+      const pad = 42;
+
+      ctx.save();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = '800 22px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText((m.tourney || 'ЧЕМПИОНДАР ЛИГАСЫ').toUpperCase(), pad, 42, 720);
+      if (m.stage) {
+        ctx.font = '600 15px "Montserrat", sans-serif';
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillText(m.stage.toUpperCase(), pad, 74, 720);
+      }
+      ctx.restore();
+
+      drawPosterWatermark(ctx, theme);
+      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.fillRect(pad, 108, W - pad * 2, 1.5);
+
+      const bodyY = 128, bodyH = 740, photoW = 648, gap = 24;
+      const sideX = pad + photoW + gap, sideW = W - pad - sideX;
+
+      drawEditorialPhoto(ctx, state.matchPhoto, pad, bodyY, photoW, bodyH, m.photoY, m.photoZoom, m.photoDim);
+      const pFade = ctx.createLinearGradient(0, bodyY + bodyH - 220, 0, bodyY + bodyH);
+      pFade.addColorStop(0, 'rgba(13, 15, 18, 0)');
+      pFade.addColorStop(1, 'rgba(13, 15, 18, 0.92)');
+      ctx.fillStyle = pFade;
+      ctx.fillRect(pad, bodyY + bodyH - 220, photoW, 220);
+
+      drawClubCrest(ctx, pad + 54, bodyY + bodyH - 116, 62, m.hCode, m.hColor, state.homeLogo);
+      drawClubCrest(ctx, pad + 132, bodyY + bodyH - 116, 62, m.aCode, m.aColor, state.awayLogo);
+
+      ctx.save();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.font = '900 34px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(`${m.hName.toUpperCase()} — ${m.aName.toUpperCase()}`, pad + 24, bodyY + bodyH - 26, photoW - 48);
+      ctx.restore();
+
+      const scoreBlockH = 340;
+      ctx.save();
+      ctx.fillStyle = theme.accent;
+      ctx.fillRect(sideX, bodyY, sideW, scoreBlockH);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = '800 15px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillStyle = theme.accentText;
+      ctx.fillText('FULL TIME', sideX + 24, bodyY + 22);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '900 116px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillText(String(m.hScore), sideX + sideW / 2, bodyY + 124);
+      ctx.globalAlpha = 0.25;
+      ctx.fillRect(sideX + 36, bodyY + 190, sideW - 72, 2);
+      ctx.globalAlpha = 1;
+      ctx.fillText(String(m.aScore), sideX + sideW / 2, bodyY + 266);
+      ctx.restore();
+
+      let nextY = bodyY + scoreBlockH + 20;
+      if (m.showXg && (m.hxg || m.axg)) {
+        const xgH = 104;
+        ctx.save();
+        ctx.fillStyle = '#151921';
+        ctx.fillRect(sideX, nextY, sideW, xgH);
+        ctx.fillStyle = theme.accent;
+        ctx.fillRect(sideX, nextY, sideW, 3);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.font = '700 13px "Montserrat", sans-serif';
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillText('КҮТІЛГЕН ГОЛДАР (xG)', sideX + 20, nextY + 18);
+        ctx.font = '900 32px "Unbounded", "Montserrat", sans-serif';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(`${m.hxg || '0.00'} : ${m.axg || '0.00'}`, sideX + 20, nextY + 48, sideW - 40);
+        ctx.restore();
+        nextY += xgH + 20;
+      }
+
+      const scH = bodyY + bodyH - nextY;
+      ctx.save();
+      ctx.fillStyle = '#151921';
+      ctx.fillRect(sideX, nextY, sideW, scH);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = '800 15px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillStyle = theme.accent;
+      ctx.fillText('ГОЛДАР', sideX + 20, nextY + 20);
+      const allScorers = [
+        ...m.homeScorers.map(t => ({ text: t, color: m.hColor })),
+        ...m.awayScorers.map(t => ({ text: t, color: m.aColor }))
+      ].slice(0, 6);
+      ctx.font = '700 18px "Montserrat", sans-serif';
+      allScorers.forEach((sc, idx) => {
+        const y = nextY + 58 + idx * 34;
+        ctx.fillStyle = sc.color;
+        ctx.fillRect(sideX + 20, y + 2, 5, 18);
+        ctx.fillStyle = '#F1F5F9';
+        ctx.fillText(sc.text, sideX + 34, y, sideW - 50);
+      });
+      ctx.restore();
+
+      ctx.fillStyle = 'rgba(255,255,255,0.18)';
+      ctx.fillRect(pad, 898, W - pad * 2, 1.5);
+      ctx.save();
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.font = '800 22px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText('МАТЧ ҚОРЫТЫНДЫСЫ', pad, 950);
+      ctx.font = '600 17px "Montserrat", sans-serif';
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillText('Толық талдау мен статистика арнада', pad, 986);
+      ctx.textAlign = 'right';
+      ctx.font = '800 22px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillStyle = theme.accent;
+      ctx.fillText('90+5', W - pad, 964);
+      ctx.restore();
+    }
+
+    function renderEditorialDayCard(theme) {
+      ctx.fillStyle = '#0D0F12';
+      ctx.fillRect(0, 0, W, H);
+      const pad = 42, innerW = W - pad * 2;
+      const title = document.getElementById('d-title').value.trim() || 'КҮН ҚОРЫТЫНДЫСЫ';
+      const subtitle = document.getElementById('d-subtitle').value.trim();
+      const showXg = document.getElementById('d-show-xg').checked;
+
+      drawEditorialPhoto(ctx, state.matchPhoto, 0, 0, W, 240, 28, 100, 0);
+      const bGrad = ctx.createLinearGradient(0, 0, 0, 240);
+      bGrad.addColorStop(0, 'rgba(13, 15, 18, 0.45)');
+      bGrad.addColorStop(1, '#0D0F12');
+      ctx.fillStyle = bGrad;
+      ctx.fillRect(0, 0, W, 240);
+      drawPosterWatermark(ctx, theme);
+
+      ctx.save();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      if (subtitle) {
+        ctx.font = '800 17px "Montserrat", sans-serif';
+        ctx.fillStyle = theme.accent;
+        ctx.fillText(subtitle.toUpperCase(), pad, 114, innerW);
+      }
+      ctx.font = '900 48px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(title.toUpperCase(), pad, 144, innerW);
+      ctx.restore();
+
+      ctx.fillStyle = theme.accent;
+      ctx.fillRect(pad, 214, innerW, 3);
+
+      const matches = state.dayMatches;
+      const count = Math.max(1, matches.length);
+      const startY = 234, availH = H - 44 - startY;
+      const rowH = Math.min(112, Math.floor(availH / count));
+      const offsetY = startY + Math.max(0, Math.floor((availH - rowH * count) / 2));
+
+      matches.forEach((m, i) => {
+        const ry = offsetY + i * rowH, cy = ry + rowH / 2;
+        ctx.save();
+        if (i % 2 === 0) {
+          ctx.fillStyle = 'rgba(255,255,255,0.03)';
+          ctx.fillRect(pad, ry, innerW, rowH);
+        }
+        ctx.fillStyle = 'rgba(255,255,255,0.10)';
+        ctx.fillRect(pad, ry + rowH - 1, innerW, 1);
+
+        const shieldSz = Math.min(48, rowH - 22);
+        const scoreBoxW = 152, scoreX = W - pad - scoreBoxW;
+        drawClubCrest(ctx, pad + 34, cy, shieldSz, m.hCode, m.hColor, null);
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        const nameF = rowH < 82 ? 21 : 25;
+        ctx.font = `800 ${nameF}px "Montserrat", sans-serif`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(m.home.toUpperCase(), pad + 72, cy, 270);
+        ctx.textAlign = 'center';
+        ctx.font = '700 18px "Montserrat", sans-serif';
+        ctx.fillStyle = '#64748B';
+        ctx.fillText('VS', pad + 368, cy);
+        drawClubCrest(ctx, pad + 422, cy, shieldSz, m.aCode, m.aColor, null);
+        ctx.textAlign = 'left';
+        ctx.font = `800 ${nameF}px "Montserrat", sans-serif`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(m.away.toUpperCase(), pad + 460, cy, scoreX - (pad + 476));
+
+        ctx.fillStyle = '#151921';
+        ctx.fillRect(scoreX, ry + 10, scoreBoxW, rowH - 20);
+        ctx.fillStyle = theme.accent;
+        ctx.fillRect(scoreX, ry + 10, 4, rowH - 20);
+        ctx.textAlign = 'center';
+        ctx.font = `900 ${rowH < 82 ? 26 : 32}px "Unbounded", "Montserrat", sans-serif`;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(m.score || '0:0', scoreX + scoreBoxW / 2 + 2, showXg ? cy - 8 : cy + 1);
+        if (showXg) {
+          ctx.font = '700 13px "Montserrat", sans-serif';
+          ctx.fillStyle = theme.accent;
+          ctx.fillText(`${m.hxg || '0.00'}–${m.axg || '0.00'} xG`, scoreX + scoreBoxW / 2 + 2, cy + (rowH < 82 ? 16 : 20));
+        }
+        ctx.restore();
+      });
+    }
+
+    function renderEditorialNewsCard(theme) {
+      ctx.fillStyle = '#0D0F12';
+      ctx.fillRect(0, 0, W, H);
+      const pad = 44, innerW = W - pad * 2;
+      const tag = document.getElementById('n-tag').value.trim() || '⚡ ИНСАЙД';
+      const headline = document.getElementById('n-headline').value.trim();
+      const source = document.getElementById('n-source').value.trim();
+      const handle = document.getElementById('n-handle').value.trim();
+      const fontSize = Number(document.getElementById('n-fontsize').value) || 46;
+
+      ctx.save();
+      ctx.font = '800 19px "Unbounded", "Montserrat", sans-serif';
+      const tw = Math.min(innerW - 180, ctx.measureText(tag.toUpperCase()).width + 32);
+      ctx.fillStyle = theme.accent;
+      ctx.fillRect(pad, 44, tw, 42);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = theme.accentText;
+      ctx.fillText(tag.toUpperCase(), pad + 16, 66, tw - 24);
+      ctx.restore();
+
+      drawPosterWatermark(ctx, theme);
+
+      const safeFont = Math.min(54, Math.max(32, fontSize));
+      const lineH = Math.round(safeFont * 1.24);
+      ctx.save();
+      ctx.font = `900 ${safeFont}px "Unbounded", "Montserrat", sans-serif`;
+      const lines = wrapText(ctx, headline, innerW).slice(0, 4);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#FFFFFF';
+      const headY = 122;
+      lines.forEach((line, idx) => ctx.fillText(line, pad, headY + idx * lineH));
+
+      const metaY = headY + lines.length * lineH + 24;
+      ctx.fillStyle = theme.accent;
+      ctx.fillRect(pad, metaY, 72, 4);
+      ctx.font = '600 20px "Montserrat", sans-serif';
+      ctx.fillStyle = '#94A3B8';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(source, pad + 88, metaY + 2, innerW - 260);
+      ctx.textAlign = 'right';
+      ctx.font = '800 20px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(handle, W - pad, metaY + 2);
+      ctx.restore();
+
+      const photoTop = Math.max(380, headY + lines.length * lineH + 64);
+      const photoY = Number(document.getElementById('n-photo-y').value) || 0;
+      const photoZoom = Number(document.getElementById('n-photo-zoom').value) || 100;
+      const photoDim = Number(document.getElementById('n-photo-dim').value) || 0;
+      drawEditorialPhoto(ctx, state.newsPhoto, 0, photoTop, W, H - photoTop, photoY, photoZoom, photoDim);
+      ctx.fillStyle = theme.accent;
+      ctx.fillRect(0, photoTop, W, 5);
+    }
+
+    function renderProTableCard(theme) {
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#0D1218');
+      bg.addColorStop(0.5, '#080B0F');
+      bg.addColorStop(1, '#05070A');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const flood = ctx.createRadialGradient(W / 2, 0, 30, W / 2, 120, 620);
+      flood.addColorStop(0, theme.glow);
+      flood.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = flood;
+      ctx.fillRect(0, 0, W, 640);
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.025)';
+      ctx.lineWidth = 42;
+      for (let x = -400; x < W + 400; x += 140) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - 320, H); ctx.stroke();
+      }
+      ctx.restore();
+
+      drawScanlines(ctx, 0, H, 0.022);
+      drawProWatermark(ctx, theme);
+
+      const title = (document.getElementById('t-title').value.trim() || 'ТУРНИР КЕСТЕСІ').toUpperCase();
+      const subtitle = (document.getElementById('t-subtitle').value.trim() || '').toUpperCase();
+      const uclZone = parseInt(document.getElementById('t-ucl-zone').value, 10) || 0;
+      const uelZone = parseInt(document.getElementById('t-uel-zone').value, 10) || 0;
+      const handle = document.getElementById('n-handle').value.trim() || '@dop90plus5';
+
+      // Header
+      ctx.save();
+      drawSlantedPill(ctx, 40, 38, 10, 64, 6);
+      ctx.fillStyle = theme.accent;
+      ctx.shadowColor = theme.accent;
+      ctx.shadowBlur = 12;
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.font = 'italic 900 40px "Rubik", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(title, 64, 34, W - 260);
+      if (subtitle) {
+        ctx.font = '700 17px "JetBrains Mono", monospace';
+        ctx.fillStyle = theme.accent;
+        ctx.fillText(subtitle, 66, 84, W - 260);
+      }
+      ctx.restore();
+
+      // Column headers
+      const colY = 136;
+      ctx.save();
+      ctx.font = '700 16px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#94A3B8';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      ctx.fillText('#', 76, colY);
+      ctx.textAlign = 'left';
+      ctx.fillText('КЛУБ', 160, colY);
+      ctx.textAlign = 'center';
+      ctx.fillText('ОЙЫН', 715, colY);
+      ctx.fillText('+/-', 825, colY);
+      ctx.fillStyle = theme.accent;
+      ctx.fillText('ҰПАЙ', 955, colY);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(40, colY + 20);
+      ctx.lineTo(W - 40, colY + 20);
+      ctx.stroke();
+      ctx.restore();
+
+      const rows = state.tableRows.slice(0, 10);
+      const count = Math.max(1, rows.length);
+      const startY = 172;
+      const availH = H - startY - 76;
+      const gap = count >= 9 ? 10 : 14;
+      const rowH = Math.min(86, Math.floor((availH - gap * (count - 1)) / count));
+      const crestSize = Math.min(50, rowH - 18);
+
+      rows.forEach((r, idx) => {
+        const y = startY + idx * (rowH + gap);
+        const rankNum = parseInt(r.pos, 10) || (idx + 1);
+        const isFirst = rankNum === 1;
+        const isUcl = uclZone > 0 && rankNum <= uclZone;
+        const isUel = !isUcl && uelZone > uclZone && rankNum <= uelZone;
+
+        ctx.save();
+        drawChamferRect(ctx, 40, y, W - 80, rowH, 12);
+        ctx.fillStyle = isFirst ? 'rgba(22, 34, 44, 0.94)' : 'rgba(13, 18, 25, 0.88)';
+        ctx.fill();
+        ctx.lineWidth = isFirst ? 2 : 1.2;
+        ctx.strokeStyle = isFirst ? hexToRgba(theme.accent, 0.7) : 'rgba(255,255,255,0.09)';
+        ctx.stroke();
+
+        // Zone indicator bar
+        if (isUcl || isUel) {
+          ctx.fillStyle = isUcl ? theme.accent : '#38BDF8';
+          ctx.fillRect(40, y + 10, 6, rowH - 20);
+        }
+
+        const midY = y + rowH / 2;
+        ctx.textBaseline = 'middle';
+
+        // Rank
+        ctx.textAlign = 'center';
+        ctx.font = '800 26px "JetBrains Mono", monospace';
+        ctx.fillStyle = isUcl ? theme.accent : (isUel ? '#38BDF8' : '#94A3B8');
+        ctx.fillText(String(r.pos || idx + 1), 76, midY + 1);
+
+        // Crest
+        drawClubCrest(ctx, 126, midY, crestSize, r.code || 'CLB', r.color || '#334155', null);
+
+        // Club Name
+        ctx.textAlign = 'left';
+        ctx.font = (isFirst ? '900 ' : '800 ') + (count >= 9 ? '25px' : '28px') + ' "Rubik", "Montserrat", sans-serif';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(String(r.name || ''), 164, midY + 1, 490);
+
+        // Played
+        ctx.textAlign = 'center';
+        ctx.font = '700 24px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#CBD5E1';
+        ctx.fillText(String(r.played || '0'), 715, midY + 1);
+
+        // Goal Diff
+        const gdStr = String(r.gd || '0');
+        ctx.fillStyle = gdStr.startsWith('+') ? '#4ADE80' : (gdStr.startsWith('-') ? '#F87171' : '#94A3B8');
+        ctx.fillText(gdStr, 825, midY + 1);
+
+        // Points Pill
+        const pillW = 92;
+        const pillH = Math.min(50, rowH - 18);
+        drawSlantedPill(ctx, 955 - pillW / 2, midY - pillH / 2, pillW, pillH, 10);
+        ctx.fillStyle = isFirst ? theme.accent : 'rgba(255,255,255,0.08)';
+        ctx.fill();
+        if (isFirst) {
+          ctx.shadowColor = theme.glow;
+          ctx.shadowBlur = 12;
+        }
+        ctx.shadowBlur = 0;
+        ctx.font = '900 28px "JetBrains Mono", monospace';
+        ctx.fillStyle = isFirst ? '#05070A' : theme.accent;
+        ctx.fillText(String(r.pts || '0'), 955, midY + 1);
+        ctx.restore();
+      });
+
+      // Bottom legend + handle
+      const footY = H - 34;
+      ctx.save();
+      ctx.textBaseline = 'middle';
+      let lx = 44;
+      if (uclZone > 0) {
+        ctx.fillStyle = theme.accent;
+        ctx.fillRect(lx, footY - 6, 12, 12);
+        ctx.font = '700 15px "Montserrat", sans-serif';
+        ctx.fillStyle = '#94A3B8';
+        ctx.textAlign = 'left';
+        ctx.fillText('ЧЕМПИОНДАР ЛИГАСЫ', lx + 20, footY);
+        lx += 240;
+      }
+      if (uelZone > uclZone) {
+        ctx.fillStyle = '#38BDF8';
+        ctx.fillRect(lx, footY - 6, 12, 12);
+        ctx.font = '700 15px "Montserrat", sans-serif';
+        ctx.fillStyle = '#94A3B8';
+        ctx.textAlign = 'left';
+        ctx.fillText('ЕУРОПА ЛИГАСЫ', lx + 20, footY);
+      }
+      ctx.textAlign = 'right';
+      ctx.font = '800 18px "Unbounded", "Montserrat", sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(handle, W - 44, footY);
+      ctx.restore();
+    }
+
+    function updateTelegramCaption() {
+      const handle = document.getElementById('n-handle').value.trim() || '@dop90plus5';
+      const box = document.getElementById('tg-caption');
+      let text = '';
+
+      if (state.activeTab === 'match') {
+        const m = getMatchFields();
+        const goals = [
+          ...m.homeScorers.map(g => `⚽️ ${g} (${m.hName})`),
+          ...m.awayScorers.map(g => `⚽️ ${g} (${m.aName})`)
+        ];
+        text = `🔥 ${m.hName} ${m.hScore}:${m.aScore} ${m.aName}\n`;
+        if (m.tourney) text += `${m.tourney}${m.stage ? ' • ' + m.stage : ''}\n`;
+        if (goals.length) text += `\n${goals.join('\n')}\n`;
+        if (m.showXg && (m.hxg || m.axg)) text += `\n📊 xG: ${m.hxg || '0.00'} — ${m.axg || '0.00'}\n`;
+        text += `\nОйын қалай болды? Пікірге жаз 👇\n⚡️ 90+5 | ${handle}`;
+      } else if (state.activeTab === 'stats') {
+        const m = getMatchFields();
+        const lines = state.statsRows.map(r => `• ${r.label}: ${r.home} — ${r.away}`).join('\n');
+        text = `📊 ${m.hName} ${m.hScore}:${m.aScore} ${m.aName} — ойын статистикасы\n\n${lines}\n\n⚡️ 90+5 | ${handle}`;
+      } else if (state.activeTab === 'day') {
+        const title = document.getElementById('d-title').value.trim() || 'КҮН ҚОРЫТЫНДЫСЫ';
+        const sub = document.getElementById('d-subtitle').value.trim();
+        const lines = state.dayMatches.map(m => `⚽️ ${m.home} ${m.score} ${m.away}`).join('\n');
+        text = `🔥 ${title}${sub ? ' • ' + sub : ''}\n\n${lines}\n\nҚай матч ең қызық болды? 👇\n⚡️ 90+5 | ${handle}`;
+      } else if (state.activeTab === 'table') {
+        const title = document.getElementById('t-title').value.trim() || 'ТУРНИР КЕСТЕСІ';
+        const sub = document.getElementById('t-subtitle').value.trim();
+        const lines = state.tableRows.slice(0, 10).map(r => `${r.pos}. ${r.name} — ${r.pts} ұпай (${r.played} ойын)`).join('\n');
+        text = `📊 ${title}${sub ? ' • ' + sub : ''}\n\n${lines}\n\nКім чемпион болады? Пікірге жаз 👇\n⚡️ 90+5 | ${handle}`;
+      } else {
+        const tag = document.getElementById('n-tag').value.trim();
+        const headline = document.getElementById('n-headline').value.trim();
+        const source = document.getElementById('n-source').value.trim();
+        text = `${tag ? tag + '\n\n' : ''}${headline}\n\n${source ? source + '\n' : ''}⚡️ 90+5 | ${handle}`;
+      }
+      box.value = text;
+    }
+
+    function saveToStorage() {
+      try {
+        const payload = {
+          activeTab: state.activeTab,
+          themeKey: state.themeKey,
+          layoutStyle: state.layoutStyle,
+          dayMatches: state.dayMatches,
+          statsRows: state.statsRows,
+          tableRows: state.tableRows,
+          inputs: {}
+        };
+        liveInputIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          payload.inputs[id] = el.type === 'checkbox' ? el.checked : el.value;
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.inputs) {
+          Object.keys(data.inputs).forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.type === 'checkbox') el.checked = Boolean(data.inputs[id]);
+            else el.value = data.inputs[id];
+          });
+        }
+        if (Array.isArray(data.dayMatches) && data.dayMatches.length > 0) state.dayMatches = data.dayMatches;
+        if (Array.isArray(data.statsRows) && data.statsRows.length > 0) state.statsRows = data.statsRows;
+        if (Array.isArray(data.tableRows) && data.tableRows.length > 0) state.tableRows = data.tableRows;
+        if (data.themeKey && THEMES[data.themeKey]) setTheme(data.themeKey, true);
+        if (data.layoutStyle && ['pro', 'poster', 'editorial'].includes(data.layoutStyle)) setLayoutStyle(data.layoutStyle, true);
+        if (data.activeTab && ['match', 'stats', 'day', 'news', 'table'].includes(data.activeTab)) setActiveTab(data.activeTab, true);
+      } catch (e) {}
+    }
+
+    function renderCard() {
+      const theme = THEMES[state.themeKey] || THEMES.lime;
+      ctx.clearRect(0, 0, W, H);
+      if (state.activeTab === 'stats') {
+        renderProStatsCard(theme);
+      } else if (state.activeTab === 'table') {
+        renderProTableCard(theme);
+      } else if (state.layoutStyle === 'pro') {
+        if (state.activeTab === 'match') renderProMatchCard(theme);
+        else if (state.activeTab === 'day') renderProDayCard(theme);
+        else renderProNewsCard(theme);
+      } else if (state.layoutStyle === 'editorial') {
+        if (state.activeTab === 'match') renderEditorialMatchCard(theme);
+        else if (state.activeTab === 'day') renderEditorialDayCard(theme);
+        else renderEditorialNewsCard(theme);
+      } else {
+        if (state.activeTab === 'match') renderPosterMatchCard(theme);
+        else if (state.activeTab === 'day') renderPosterDayCard(theme);
+        else renderPosterNewsCard(theme);
+      }
+      updateTelegramCaption();
+      saveToStorage();
+    }
+
+    function findClubPresetByName(text) {
+      const q = (text || '').trim().toLowerCase();
+      if (q.length < 3) return null;
+      return CLUB_PRESETS.find(c => c.name.toLowerCase() === q || c.name.toLowerCase().startsWith(q));
+    }
+
+    function renderDayEditorRows() {
+      const list = document.getElementById('day-matches-list');
+      list.innerHTML = '';
+      state.dayMatches.forEach((m, idx) => {
+        const row = document.createElement('div');
+        row.className = 'rounded-xl border border-zinc-800 bg-zinc-950/80 p-2.5 space-y-2';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-zinc-500">Матч #${idx + 1}</span>
+            <button type="button" data-del="${idx}" class="del-match-btn rounded px-1.5 py-0.5 text-xs text-zinc-500 hover:bg-zinc-800 hover:text-red-400">✕</button>
+          </div>
+          <div class="grid grid-cols-12 gap-1.5">
+            <input data-idx="${idx}" data-field="home" type="text" value="${escAttr(m.home)}" placeholder="Хозяева" class="day-inp col-span-4 rounded bg-zinc-900 px-2 py-1.5 text-xs text-white outline-none focus:ring-1 focus:ring-lime-400" />
+            <input data-idx="${idx}" data-field="score" type="text" value="${escAttr(m.score)}" placeholder="2:1" class="day-inp col-span-4 rounded bg-zinc-900 px-2 py-1.5 text-center font-sport text-xs font-bold text-lime-400 outline-none focus:ring-1 focus:ring-lime-400" />
+            <input data-idx="${idx}" data-field="away" type="text" value="${escAttr(m.away)}" placeholder="Гости" class="day-inp col-span-4 rounded bg-zinc-900 px-2 py-1.5 text-xs text-white outline-none focus:ring-1 focus:ring-lime-400" />
+          </div>
+          <div class="grid grid-cols-12 items-center gap-1.5">
+            <input data-idx="${idx}" data-field="hCode" type="text" maxlength="4" value="${escAttr(m.hCode)}" class="day-inp col-span-2 rounded bg-zinc-900 px-1.5 py-1 text-center text-[11px] font-bold uppercase text-zinc-300 outline-none" />
+            <input data-idx="${idx}" data-field="hColor" type="color" value="${escAttr(m.hColor)}" class="day-inp col-span-1 h-6 w-full cursor-pointer rounded border border-zinc-700 bg-transparent" />
+            <input data-idx="${idx}" data-field="hxg" type="text" value="${escAttr(m.hxg)}" placeholder="xG 1" class="day-inp col-span-3 rounded bg-zinc-900 px-2 py-1 text-center text-[11px] text-zinc-300 outline-none" />
+            <input data-idx="${idx}" data-field="axg" type="text" value="${escAttr(m.axg)}" placeholder="xG 2" class="day-inp col-span-3 rounded bg-zinc-900 px-2 py-1 text-center text-[11px] text-zinc-300 outline-none" />
+            <input data-idx="${idx}" data-field="aColor" type="color" value="${escAttr(m.aColor)}" class="day-inp col-span-1 h-6 w-full cursor-pointer rounded border border-zinc-700 bg-transparent" />
+            <input data-idx="${idx}" data-field="aCode" type="text" maxlength="4" value="${escAttr(m.aCode)}" class="day-inp col-span-2 rounded bg-zinc-900 px-1.5 py-1 text-center text-[11px] font-bold uppercase text-zinc-300 outline-none" />
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      list.querySelectorAll('.day-inp').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.idx);
+          const field = e.target.dataset.field;
+          state.dayMatches[i][field] = e.target.value;
+
+          // Auto-fill club code & color when typing a known club name
+          if (field === 'home' || field === 'away') {
+            const hit = findClubPresetByName(e.target.value);
+            if (hit) {
+              const codeKey = field === 'home' ? 'hCode' : 'aCode';
+              const colorKey = field === 'home' ? 'hColor' : 'aColor';
+              state.dayMatches[i][codeKey] = hit.code;
+              state.dayMatches[i][colorKey] = hit.color;
+              const parent = e.target.closest('.rounded-xl');
+              const codeInp = parent.querySelector(`[data-field="${codeKey}"]`);
+              const colorInp = parent.querySelector(`[data-field="${colorKey}"]`);
+              if (codeInp) codeInp.value = hit.code;
+              if (colorInp) colorInp.value = hit.color;
+            }
+          }
+          renderCard();
+        });
+      });
+
+      list.querySelectorAll('.del-match-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const i = Number(e.target.dataset.del);
+          if (state.dayMatches.length <= 1) {
+            showToast('Должен остаться хотя бы 1 матч');
+            return;
+          }
+          state.dayMatches.splice(i, 1);
+          renderDayEditorRows();
+          renderCard();
+        });
+      });
+    }
+
+    function renderStatsEditorRows() {
+      const list = document.getElementById('stats-rows-list');
+      list.innerHTML = '';
+      state.statsRows.forEach((r, idx) => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-12 items-center gap-1.5 rounded-xl border border-zinc-800 bg-zinc-950/80 p-2';
+        row.innerHTML = `
+          <input data-sidx="${idx}" data-sfield="home" type="text" value="${escAttr(r.home)}" class="stat-inp col-span-2 rounded bg-zinc-900 px-2 py-1.5 text-center font-mono text-xs font-bold text-lime-400 outline-none focus:ring-1 focus:ring-lime-400" />
+          <input data-sidx="${idx}" data-sfield="label" type="text" value="${escAttr(r.label)}" class="stat-inp col-span-7 rounded bg-zinc-900 px-2 py-1.5 text-center text-xs text-white outline-none focus:ring-1 focus:ring-lime-400" />
+          <input data-sidx="${idx}" data-sfield="away" type="text" value="${escAttr(r.away)}" class="stat-inp col-span-2 rounded bg-zinc-900 px-2 py-1.5 text-center font-mono text-xs font-bold text-lime-400 outline-none focus:ring-1 focus:ring-lime-400" />
+          <button type="button" data-sdel="${idx}" class="del-stat-btn col-span-1 text-center text-xs text-zinc-500 hover:text-red-400">✕</button>
+        `;
+        list.appendChild(row);
+      });
+
+      list.querySelectorAll('.stat-inp').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.sidx);
+          const f = e.target.dataset.sfield;
+          state.statsRows[i][f] = e.target.value;
+          renderCard();
+        });
+      });
+
+      list.querySelectorAll('.del-stat-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const i = Number(e.target.dataset.sdel);
+          if (state.statsRows.length <= 1) {
+            showToast('Должен остаться хотя бы 1 показатель');
+            return;
+          }
+          state.statsRows.splice(i, 1);
+          renderStatsEditorRows();
+      renderTableEditorRows();
+          renderCard();
+        });
+      });
+    }
+
+    function populateClubPresets() {
+      const homeSel = document.getElementById('m-home-preset');
+      const awaySel = document.getElementById('m-away-preset');
+      CLUB_PRESETS.forEach((club, idx) => {
+        const o1 = document.createElement('option');
+        o1.value = idx;
+        o1.textContent = club.name;
+        homeSel.appendChild(o1);
+
+        const o2 = document.createElement('option');
+        o2.value = idx;
+        o2.textContent = club.name;
+        awaySel.appendChild(o2);
+      });
+
+      homeSel.addEventListener('change', (e) => {
+        if (e.target.value === '') return;
+        const c = CLUB_PRESETS[Number(e.target.value)];
+        document.getElementById('m-home-name').value = c.name;
+        document.getElementById('m-home-code').value = c.code;
+        document.getElementById('m-home-color').value = c.color;
+        state.homeLogo = null;
+        document.getElementById('m-home-logo-clear').classList.add('hidden');
+        e.target.value = '';
+        renderCard();
+      });
+
+      awaySel.addEventListener('change', (e) => {
+        if (e.target.value === '') return;
+        const c = CLUB_PRESETS[Number(e.target.value)];
+        document.getElementById('m-away-name').value = c.name;
+        document.getElementById('m-away-code').value = c.code;
+        document.getElementById('m-away-color').value = c.color;
+        state.awayLogo = null;
+        document.getElementById('m-away-logo-clear').classList.add('hidden');
+        e.target.value = '';
+        renderCard();
+      });
+    }
+
+    function bindFileUpload(inputId, onLoadImg) {
+      document.getElementById(inputId).addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            onLoadImg(img);
+            renderCard();
+            showToast('Изображение обновлено');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+    }
+
+    function renderTableEditorRows() {
+      const container = document.getElementById('table-rows-list');
+      if (!container) return;
+      container.innerHTML = '';
+      state.tableRows.forEach((row, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'rounded-xl border border-zinc-800 bg-zinc-950/80 p-2 space-y-1.5';
+        wrap.innerHTML = `
+          <div class="flex items-center gap-1.5">
+            <input data-f="pos" type="text" value="${escAttr(row.pos)}" class="w-8 rounded border border-zinc-800 bg-zinc-900 px-1.5 py-1 text-center text-xs font-bold text-lime-400 outline-none focus:border-lime-400" title="Орын" />
+            <input data-f="color" type="color" value="${escAttr(row.color || '#334155')}" class="h-7 w-7 cursor-pointer rounded border border-zinc-700 bg-transparent" title="Түсі" />
+            <input data-f="code" type="text" maxlength="3" value="${escAttr(row.code)}" class="w-12 rounded border border-zinc-800 bg-zinc-900 px-1.5 py-1 text-center text-[11px] font-bold uppercase text-white outline-none focus:border-lime-400" title="Код" />
+            <input data-f="name" type="text" value="${escAttr(row.name)}" class="min-w-0 flex-1 rounded border border-zinc-800 bg-zinc-900 px-2 py-1 text-xs font-semibold text-white outline-none focus:border-lime-400" placeholder="Клуб" />
+            <button data-del="1" type="button" class="rounded px-1.5 py-1 text-xs text-zinc-500 hover:bg-zinc-800 hover:text-red-400" title="Удалить">✕</button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 pl-9">
+            <label class="flex items-center gap-1 text-[10px] text-zinc-400">О:
+              <input data-f="played" type="text" value="${escAttr(row.played)}" class="w-full rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 text-center text-xs text-zinc-200 outline-none focus:border-lime-400" />
+            </label>
+            <label class="flex items-center gap-1 text-[10px] text-zinc-400">+/-:
+              <input data-f="gd" type="text" value="${escAttr(row.gd)}" class="w-full rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 text-center text-xs text-zinc-200 outline-none focus:border-lime-400" />
+            </label>
+            <label class="flex items-center gap-1 text-[10px] text-lime-400 font-bold">Ұ:
+              <input data-f="pts" type="text" value="${escAttr(row.pts)}" class="w-full rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 text-center text-xs font-bold text-lime-400 outline-none focus:border-lime-400" />
+            </label>
+          </div>
+        `;
+        wrap.querySelectorAll('input[data-f]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const field = inp.dataset.f;
+            state.tableRows[idx][field] = inp.value;
+            if (field === 'name') {
+              const preset = findClubPresetByName(inp.value);
+              if (preset) {
+                state.tableRows[idx].code = preset.code;
+                state.tableRows[idx].color = preset.color;
+                wrap.querySelector('input[data-f="code"]').value = preset.code;
+                wrap.querySelector('input[data-f="color"]').value = preset.color;
+              }
+            }
+            renderCard();
+          });
+        });
+        wrap.querySelector('button[data-del]').addEventListener('click', () => {
+          if (state.tableRows.length <= 2) return;
+          state.tableRows.splice(idx, 1);
+          renderTableEditorRows();
+          renderCard();
+        });
+        container.appendChild(wrap);
+      });
+    }
+
+    async function fetchEspnStandings(leagueSlug) {
+      const statusEl = document.getElementById('t-fetch-status');
+      const limit = parseInt(document.getElementById('t-limit-select').value, 10) || 8;
+      if (statusEl) statusEl.textContent = 'загрузка...';
+      try {
+        const res = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${encodeURIComponent(leagueSlug)}/standings`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        let entries = [];
+        if (data && Array.isArray(data.children)) {
+          for (const ch of data.children) {
+            if (ch && ch.standings && Array.isArray(ch.standings.entries) && ch.standings.entries.length) {
+              entries = ch.standings.entries;
+              break;
+            }
+          }
+        }
+        if (!entries.length && data && data.standings && Array.isArray(data.standings.entries)) {
+          entries = data.standings.entries;
+        }
+        if (!entries.length) throw new Error('Нет данных таблицы');
+
+        const parsed = entries.slice(0, limit).map((e, idx) => {
+          const stats = Array.isArray(e.stats) ? e.stats : [];
+          const getStat = (names) => {
+            for (const n of names) {
+              const found = stats.find(s => s.name === n || s.abbreviation === n);
+              if (found) return found.displayValue ?? String(found.value ?? '0');
+            }
+            return '0';
+          };
+          const mapped = mapEspnTeam(e.team);
+          const rankVal = getStat(['rank']);
+          const playedVal = getStat(['gamesPlayed', 'GP']);
+          const gdRaw = getStat(['pointDifferential', 'GD']);
+          const gdNum = parseInt(gdRaw, 10);
+          const gdStr = isNaN(gdNum) ? gdRaw : (gdNum > 0 ? `+${gdNum}` : String(gdNum));
+          const ptsVal = getStat(['points', 'P']);
+          return {
+            pos: rankVal !== '0' ? rankVal : String(idx + 1),
+            name: mapped.name,
+            code: mapped.code,
+            color: mapped.color,
+            played: playedVal,
+            gd: gdStr,
+            pts: ptsVal
+          };
+        });
+
+        state.tableRows = parsed;
+        const meta = ESPN_LEAGUE_META[leagueSlug] || { kz: leagueSlug.toUpperCase(), ucl: 4, uel: 5 };
+        const seasonName = (data.children && data.children[0] && data.children[0].standings && data.children[0].standings.seasonDisplayName) || '2026/27';
+        document.getElementById('t-title').value = 'ТУРНИР КЕСТЕСІ';
+        document.getElementById('t-subtitle').value = `${meta.kz} • ${seasonName}`;
+        document.getElementById('t-ucl-zone').value = meta.ucl;
+        document.getElementById('t-uel-zone').value = meta.uel;
+        renderTableEditorRows();
+        renderCard();
+        if (statusEl) statusEl.textContent = 'обновлено ✓';
+        showToast(`Таблица ${meta.kz} загружена!`);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'ошибка сети';
+        showToast('Не удалось загрузить таблицу ESPN');
+      }
+    }
+
+    async function fetchEspnDayMatches(leagueSlug) {
+      const statusEl = document.getElementById('d-fetch-status');
+      if (statusEl) statusEl.textContent = 'загрузка...';
+      try {
+        const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${encodeURIComponent(leagueSlug)}/scoreboard`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const events = Array.isArray(data.events) ? data.events : [];
+        const matches = [];
+        for (const ev of events) {
+          const comp = ev.competitions && ev.competitions[0];
+          if (!comp || !Array.isArray(comp.competitors) || comp.competitors.length < 2) continue;
+          const homeComp = comp.competitors.find(c => c.homeAway === 'home') || comp.competitors[0];
+          const awayComp = comp.competitors.find(c => c.homeAway === 'away') || comp.competitors[1];
+          const hMapped = mapEspnTeam(homeComp.team);
+          const aMapped = mapEspnTeam(awayComp.team);
+          const stateType = comp.status && comp.status.type ? comp.status.type.state : 'pre';
+          const score = stateType === 'pre' ? 'vs' : `${homeComp.score ?? '0'}:${awayComp.score ?? '0'}`;
+          matches.push({
+            home: hMapped.name, hCode: hMapped.code, hColor: hMapped.color,
+            away: aMapped.name, aCode: aMapped.code, aColor: aMapped.color,
+            score, hxg: '', axg: ''
+          });
+          if (matches.length >= 9) break;
+        }
+        if (!matches.length) throw new Error('Матчей сегодня нет');
+        state.dayMatches = matches;
+        const meta = ESPN_LEAGUE_META[leagueSlug] || { kz: leagueSlug.toUpperCase() };
+        document.getElementById('d-title').value = 'КҮН ҚОРЫТЫНДЫСЫ';
+        document.getElementById('d-subtitle').value = meta.kz;
+        document.getElementById('d-show-xg').checked = false;
+        renderDayEditorRows();
+        renderCard();
+        if (statusEl) statusEl.textContent = `матчей: ${matches.length} ✓`;
+        showToast(`Загружено матчей (${meta.kz}): ${matches.length}`);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'нет матчей';
+        showToast('Нет свежих матчей в этой лиге');
+      }
+    }
+
+    function applyUrlParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (!params.toString()) return;
+        const tab = params.get('tab');
+        const tag = params.get('tag');
+        const title = params.get('title');
+        const source = params.get('source');
+        const league = params.get('league');
+
+        if (tag) document.getElementById('n-tag').value = tag;
+        if (title) document.getElementById('n-headline').value = title.toUpperCase();
+        if (source) document.getElementById('n-source').value = source.startsWith('Дереккөз') ? source : `Дереккөз: ${source}`;
+
+        if (tab && ['match', 'stats', 'day', 'news', 'table'].includes(tab)) {
+          setActiveTab(tab, true);
+        }
+        if (tab === 'table' && league) {
+          const sel = document.getElementById('t-league-select');
+          if (sel && [...sel.options].some(o => o.value === league)) sel.value = league;
+          fetchEspnStandings(league);
+        } else if (tab === 'day' && league) {
+          const sel = document.getElementById('d-league-select');
+          if (sel && [...sel.options].some(o => o.value === league)) sel.value = league;
+          fetchEspnDayMatches(league);
+        } else if (title || tag) {
+          showToast('Новость загружена из бота 90+5!');
+        }
+      } catch (e) {}
+    }
+
+    function setActiveTab(tab, silent) {
+      state.activeTab = tab;
+      const map = { match: 'tab-match', stats: 'tab-stats', day: 'tab-day', news: 'tab-news', table: 'tab-table' };
+      const panels = { match: 'panel-match', stats: 'panel-stats', day: 'panel-day', news: 'panel-news', table: 'panel-table' };
+
+      Object.keys(map).forEach(k => {
+        const btn = document.getElementById(map[k]);
+        const panel = document.getElementById(panels[k]);
+        if (k === tab) {
+          btn.className = 'tab-btn rounded-lg bg-lime-400 px-2.5 py-1.5 text-xs font-bold text-black transition sm:px-3 sm:text-sm';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'tab-btn rounded-lg px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition hover:text-white sm:px-3 sm:text-sm';
+          panel.classList.add('hidden');
+        }
+      });
+      if (!silent) renderCard();
+    }
+
+    function setTheme(key, silent) {
+      state.themeKey = key;
+      const map = { lime: 'theme-lime', ucl: 'theme-ucl', fire: 'theme-fire' };
+      Object.keys(map).forEach(k => {
+        const btn = document.getElementById(map[k]);
+        if (k === key) {
+          btn.classList.remove('border-zinc-800', 'bg-zinc-900/60', 'text-zinc-300');
+          btn.classList.add('border-lime-400', 'bg-zinc-900', 'text-white', 'font-semibold');
+        } else {
+          btn.classList.remove('border-lime-400', 'bg-zinc-900', 'text-white', 'font-semibold');
+          btn.classList.add('border-zinc-800', 'bg-zinc-900/60', 'text-zinc-300');
+        }
+      });
+      if (!silent) renderCard();
+    }
+
+    function setLayoutStyle(styleKey, silent) {
+      state.layoutStyle = styleKey;
+      const map = { pro: 'style-pro', poster: 'style-poster', editorial: 'style-editorial' };
+      Object.keys(map).forEach(k => {
+        const btn = document.getElementById(map[k]);
+        if (k === styleKey) {
+          btn.classList.remove('border-zinc-800', 'bg-zinc-900/60', 'text-zinc-300');
+          btn.classList.add('border-lime-400', 'bg-zinc-900', 'text-white', 'font-semibold');
+        } else {
+          btn.classList.remove('border-lime-400', 'bg-zinc-900', 'text-white', 'font-semibold');
+          btn.classList.add('border-zinc-800', 'bg-zinc-900/60', 'text-zinc-300');
+        }
+      });
+      if (!silent) renderCard();
+    }
+
+    // Wire events
+    document.getElementById('tab-match').addEventListener('click', () => setActiveTab('match'));
+    document.getElementById('tab-stats').addEventListener('click', () => setActiveTab('stats'));
+    document.getElementById('tab-day').addEventListener('click', () => setActiveTab('day'));
+    document.getElementById('tab-news').addEventListener('click', () => setActiveTab('news'));
+    document.getElementById('tab-table').addEventListener('click', () => setActiveTab('table'));
+
+    document.getElementById('btn-fetch-table').addEventListener('click', () => {
+      fetchEspnStandings(document.getElementById('t-league-select').value);
+    });
+    document.getElementById('btn-fetch-day').addEventListener('click', () => {
+      fetchEspnDayMatches(document.getElementById('d-league-select').value);
+    });
+    document.getElementById('btn-preset-kpl').addEventListener('click', () => {
+      state.tableRows = JSON.parse(JSON.stringify(KPL_TABLE_ROWS));
+      document.getElementById('t-title').value = 'ТУРНИР КЕСТЕСІ';
+      document.getElementById('t-subtitle').value = 'ҚПЛ • ҚАЗАҚСТАН ПРЕМЬЕР-ЛИГАСЫ';
+      document.getElementById('t-ucl-zone').value = 1;
+      document.getElementById('t-uel-zone').value = 3;
+      renderTableEditorRows();
+      renderCard();
+      showToast('Шаблон КПЛ загружен');
+    });
+    document.getElementById('btn-add-table-row').addEventListener('click', () => {
+      if (state.tableRows.length >= 10) {
+        showToast('Максимум 10 команд в таблице');
+        return;
+      }
+      const nextPos = String(state.tableRows.length + 1);
+      state.tableRows.push({ pos: nextPos, name: 'Қайрат', code: 'KAI', color: '#F7C600', played: '15', gd: '+5', pts: '20' });
+      renderTableEditorRows();
+      renderCard();
+    });
+
+    document.getElementById('theme-lime').addEventListener('click', () => setTheme('lime'));
+    document.getElementById('theme-ucl').addEventListener('click', () => setTheme('ucl'));
+    document.getElementById('theme-fire').addEventListener('click', () => setTheme('fire'));
+
+    document.getElementById('style-pro').addEventListener('click', () => setLayoutStyle('pro'));
+    document.getElementById('style-poster').addEventListener('click', () => setLayoutStyle('poster'));
+    document.getElementById('style-editorial').addEventListener('click', () => setLayoutStyle('editorial'));
+
+    document.getElementById('btn-swap-teams').addEventListener('click', () => {
+      const pairs = [
+        ['m-home-name', 'm-away-name'],
+        ['m-home-code', 'm-away-code'],
+        ['m-home-color', 'm-away-color'],
+        ['m-home-score', 'm-away-score'],
+        ['m-home-xg', 'm-away-xg'],
+        ['m-home-scorers', 'm-away-scorers']
+      ];
+      pairs.forEach(([a, b]) => {
+        const ea = document.getElementById(a);
+        const eb = document.getElementById(b);
+        const tmp = ea.value;
+        ea.value = eb.value;
+        eb.value = tmp;
+      });
+      const tmpLogo = state.homeLogo;
+      state.homeLogo = state.awayLogo;
+      state.awayLogo = tmpLogo;
+      document.getElementById('m-home-logo-clear').classList.toggle('hidden', !state.homeLogo);
+      document.getElementById('m-away-logo-clear').classList.toggle('hidden', !state.awayLogo);
+      renderCard();
+    });
+
+    document.getElementById('btn-add-match').addEventListener('click', () => {
+      if (state.dayMatches.length >= 9) {
+        showToast('Максимум 9 матчей на одну карточку');
+        return;
+      }
+      state.dayMatches.push({
+        home: 'Қайрат', hCode: 'KAI', hColor: '#F7C600',
+        away: 'Астана', aCode: 'AST', aColor: '#00A3E0',
+        score: '2:0', hxg: '1.90', axg: '0.75'
+      });
+      renderDayEditorRows();
+      renderCard();
+    });
+
+    document.getElementById('btn-add-stat').addEventListener('click', () => {
+      if (state.statsRows.length >= 7) {
+        showToast('Максимум 7 показателей');
+        return;
+      }
+      state.statsRows.push({ label: 'ОФСАЙДТАР', home: '2', away: '1' });
+      renderStatsEditorRows();
+      renderTableEditorRows();
+      renderCard();
+    });
+
+    document.querySelectorAll('.news-tag-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('n-tag').value = btn.dataset.tag;
+        renderCard();
+      });
+    });
+
+    const liveInputIds = [
+      'm-tourney', 'm-stage', 'm-photo-y', 'm-photo-zoom', 'm-photo-dim',
+      'm-home-name', 'm-home-code', 'm-home-color',
+      'm-away-name', 'm-away-code', 'm-away-color',
+      'm-show-xg', 'm-home-score', 'm-away-score', 'm-home-xg', 'm-away-xg',
+      'm-home-scorers', 'm-away-scorers',
+      's-title',
+      'd-title', 'd-subtitle', 'd-show-xg',
+      'n-photo-y', 'n-photo-zoom', 'n-photo-dim', 'n-tag', 'n-headline', 'n-fontsize', 'n-source', 'n-handle',
+      't-title', 't-subtitle', 't-ucl-zone', 't-uel-zone'
+    ];
+    liveInputIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', renderCard);
+      if (el && el.type === 'checkbox') el.addEventListener('change', renderCard);
+    });
+
+    bindFileUpload('m-photo-upload', (img) => { state.matchPhoto = img; });
+    bindFileUpload('n-photo-upload', (img) => { state.newsPhoto = img; });
+    bindFileUpload('m-home-logo', (img) => {
+      state.homeLogo = img;
+      document.getElementById('m-home-logo-clear').classList.remove('hidden');
+    });
+    bindFileUpload('m-away-logo', (img) => {
+      state.awayLogo = img;
+      document.getElementById('m-away-logo-clear').classList.remove('hidden');
+    });
+
+    document.getElementById('m-home-logo-clear').addEventListener('click', () => {
+      state.homeLogo = null;
+      document.getElementById('m-home-logo-clear').classList.add('hidden');
+      renderCard();
+    });
+    document.getElementById('m-away-logo-clear').addEventListener('click', () => {
+      state.awayLogo = null;
+      document.getElementById('m-away-logo-clear').classList.add('hidden');
+      renderCard();
+    });
+
+    function loadDefaultPhoto(target) {
+      const img = new Image();
+      img.onload = () => {
+        if (target === 'both' || target === 'match') state.matchPhoto = img;
+        if (target === 'both' || target === 'news') state.newsPhoto = img;
+        renderCard();
+      };
+      img.src = DEFAULT_PHOTO_SRC;
+    }
+
+    document.getElementById('m-photo-reset').addEventListener('click', () => {
+      loadDefaultPhoto('match');
+      document.getElementById('m-photo-y').value = 28;
+      document.getElementById('m-photo-zoom').value = 100;
+      document.getElementById('m-photo-dim').value = 10;
+    });
+    document.getElementById('n-photo-reset').addEventListener('click', () => {
+      loadDefaultPhoto('news');
+      document.getElementById('n-photo-y').value = 25;
+      document.getElementById('n-photo-zoom').value = 100;
+      document.getElementById('n-photo-dim').value = 10;
+    });
+
+    document.getElementById('btn-copy-caption').addEventListener('click', () => {
+      const box = document.getElementById('tg-caption');
+      const text = box.value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Текст поста скопирован!')).catch(() => {
+          box.select();
+          document.execCommand('copy');
+          showToast('Текст поста скопирован!');
+        });
+      } else {
+        box.select();
+        document.execCommand('copy');
+        showToast('Текст поста скопирован!');
+      }
+    });
+
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state.dayMatches = JSON.parse(JSON.stringify(DEFAULT_DAY_MATCHES));
+      state.statsRows = JSON.parse(JSON.stringify(DEFAULT_STATS_ROWS));
+      state.tableRows = JSON.parse(JSON.stringify(DEFAULT_TABLE_ROWS));
+      state.homeLogo = null;
+      state.awayLogo = null;
+      document.getElementById('m-home-logo-clear').classList.add('hidden');
+      document.getElementById('m-away-logo-clear').classList.add('hidden');
+      document.getElementById('m-tourney').value = 'ЧЕМПИОНДАР ЛИГАСЫ';
+      document.getElementById('m-stage').value = '6 ТУР • ЖАЛПЫ КЕЗЕҢ';
+      document.getElementById('m-home-name').value = 'Боруссия Д';
+      document.getElementById('m-home-code').value = 'BVB';
+      document.getElementById('m-home-color').value = '#FDE100';
+      document.getElementById('m-away-name').value = 'Интер';
+      document.getElementById('m-away-code').value = 'INT';
+      document.getElementById('m-away-color').value = '#010E80';
+      document.getElementById('m-home-score').value = '2';
+      document.getElementById('m-away-score').value = '1';
+      document.getElementById('m-home-xg').value = '1.85';
+      document.getElementById('m-away-xg').value = '2.14';
+      document.getElementById('m-show-xg').checked = true;
+      document.getElementById('m-home-scorers').value = "Гирасси 63' (П)\nБайер 90+5'";
+      document.getElementById('m-away-scorers').value = "44' Димарко";
+      document.getElementById('m-photo-y').value = 28;
+      document.getElementById('m-photo-zoom').value = 100;
+      document.getElementById('m-photo-dim').value = 10;
+      document.getElementById('n-photo-y').value = 25;
+      document.getElementById('n-photo-zoom').value = 100;
+      document.getElementById('n-photo-dim').value = 10;
+      setTheme('lime', true);
+      setLayoutStyle('pro', true);
+      renderDayEditorRows();
+      renderStatsEditorRows();
+      loadDefaultPhoto('both');
+      showToast('Шаблон сброшен к исходному виду');
+    });
+
+    document.getElementById('btn-download').addEventListener('click', () => {
+      try {
+        const url = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = `90plus5_${state.activeTab}_${Date.now()}.png`;
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('Карточка 1080×1080 сохранена в PNG!');
+      } catch (err) {
+        showToast('Не удалось сохранить PNG');
+      }
+    });
+
+    // Init
+    populateClubPresets();
+    loadFromStorage();
+    applyUrlParams();
+    renderDayEditorRows();
+    renderStatsEditorRows();
+    loadDefaultPhoto('both');
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => renderCard());
+    }
+    renderCard();
+  </script>
+</body>
+</html>
